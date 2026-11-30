@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加壓送水管凸緣壓力等級檢核 · 工程計算中心 · Ju Hong Structural</title>
+<meta name="description" content="輸入縱斷面、抽水機與水池資料，計算加壓送水管沿線的穩態、關斷與停泵水錘壓力，逐點判定凸緣所需壓力等級（7.5K／10K／16K），並檢核分段試壓壓力。">
+<link rel="canonical" href="https://juhongstructural.com/pipe-pressure-class.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-23YS9T7EEK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-23YS9T7EEK');
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="加壓送水管凸緣壓力等級檢核 · 工程計算中心">
+<meta property="og:description" content="穩態、關斷、停泵水錘三種狀態沿線壓力，逐點判定 7.5K／10K／16K，並檢核分段試壓。">
+<meta property="og:url" content="https://juhongstructural.com/pipe-pressure-class.html">
+<meta property="og:image" content="https://juhongstructural.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{min-height:100%;background:#F8F6F0;color:#211F19;font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+header{border-bottom:1px solid #E4DFD1;background:#fff;}
+.nav{max-width:1180px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.brand-icon{font-size:22px;}
+.brand-text-sub{font-family:"Archivo",sans-serif;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#9A7B2A;}
+.brand-text-main{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:600;color:#0A1A33;}
+.back-link{font-size:13px;font-weight:500;color:#143257;text-decoration:none;}
+.back-link:hover{text-decoration:underline;}
+.hero{background:linear-gradient(135deg,#0A1A33,#143257);padding:40px 28px 34px;border-bottom:2px solid #C9A24A;}
+.hero-inner{max-width:1180px;margin:0 auto;}
+.hero-eyebrow{font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#D9B96E;margin-bottom:10px;}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:30px;line-height:1.3;font-weight:600;color:#fff;margin-bottom:10px;}
+.hero p{font-size:14.5px;line-height:1.9;color:#C9C4B4;max-width:80ch;}
+main{max-width:1180px;margin:0 auto;padding:32px 28px 80px;display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start;}
+main>div{min-width:0;}
+@media(max-width:960px){main{grid-template-columns:1fr;padding:24px 16px 60px;}}
+@media(max-width:480px){.row{grid-template-columns:1fr 110px;}.panel{padding:16px 14px;}}
+.panel{background:#fff;border:1px solid #E4DFD1;border-radius:10px;padding:18px 20px;margin-bottom:18px;}
+.panel h2{font-family:"Noto Serif TC",serif;font-size:17px;font-weight:600;color:#0A1A33;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #C9A24A;}
+.panel h3{font-size:14px;font-weight:700;color:#143257;margin:14px 0 8px;}
+.row{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;margin-bottom:8px;}
+.row label{font-size:13px;color:#3A362E;line-height:1.4;}
+.row label small{display:block;color:#8C8576;font-size:11.5px;}
+input[type=number],input[type=text],select,textarea{width:100%;padding:7px 9px;border:1px solid #CBC5B6;border-radius:5px;font-family:"Archivo","Noto Sans TC",sans-serif;font-size:13px;background:#FDFCF8;color:#211F19;}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;resize:vertical;}
+input:focus,select:focus,textarea:focus{outline:2px solid #C9A24A;outline-offset:0;border-color:#C9A24A;}
+.hint{font-size:12px;color:#8C8576;line-height:1.6;margin:4px 0 8px;}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+button{font-family:"Noto Sans TC",sans-serif;font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:5px;border:1px solid #0A1A33;background:#0A1A33;color:#fff;cursor:pointer;}
+button.ghost{background:#fff;color:#143257;border-color:#CBC5B6;}
+button:hover{opacity:.92;}
+.req{background:#FBF7EC;border:1px solid #E3CE96;border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.9;white-space:pre-wrap;color:#211F19;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;}
+th,td{padding:7px 8px;border-bottom:1px solid #EFEBE2;text-align:right;font-variant-numeric:tabular-nums;}
+th{background:#F4F1E8;color:#143257;font-weight:700;font-size:12.5px;}
+th:first-child,td:first-child{text-align:left;}
+td.ok{color:#2F6B3F;font-weight:700;}
+td.ng{color:#9B3A2E;font-weight:700;}
+.chart{width:100%;height:auto;display:block;margin-top:6px;}
+.note{font-size:13px;line-height:1.85;color:#3A362E;}
+.note p{margin-bottom:8px;}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#F4F1E8;border-radius:5px;padding:8px 10px;margin:6px 0 10px;overflow-x:auto;white-space:pre;}
+.warn{background:#FCF1EF;border:1px solid #E7B9B1;color:#7A2E24;border-radius:8px;padding:10px 14px;font-size:12.5px;line-height:1.8;margin-top:10px;}
+.err{color:#9B3A2E;font-size:13px;margin-top:8px;}
+footer{max-width:1180px;margin:0 auto;padding:0 28px 40px;font-size:12px;color:#8C8576;line-height:1.8;}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand">
+      <div class="brand-icon">📐</div>
+      <div>
+        <div class="brand-text-sub">Ju Hong Structural</div>
+        <div class="brand-text-main">工程計算中心</div>
+      </div>
+    </a>
+    <a href="index.html#sec-hydraulics" class="back-link">← 返回水利計算工具</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Hydraulics · Flange Pressure Class</div>
+    <h1>加壓送水管凸緣壓力等級檢核</h1>
+    <p>輸入縱斷面、抽水機與兩端水池資料，計算沿線穩態、關斷與停泵水錘壓力，逐點列出凸緣所需壓力等級（7.5K／10K／16K），並檢核分段試壓時各點承受的壓力。</p>
+  </div>
+</section>
+
+<main>
+<div>
+  <div class="panel">
+    <h2>1. 管線</h2>
+    <div class="row"><label>管內徑 D (m)</label><input type="number" id="D" step="0.01" value="0.60"></div>
+    <div class="row"><label>Hazen-Williams C<small>內襯延性鑄鐵管約 100～130</small></label><input type="number" id="C" step="1" value="110"></div>
+    <div class="row"><label>局部損失係數總和 ΣK<small>彎管、閥、流量計、出口</small></label><input type="number" id="K" step="0.5" value="6"></div>
+    <div class="row"><label>管厚 e (mm)<small>用於計算水錘波速</small></label><input type="number" id="e" step="0.1" value="10.4"></div>
+    <div class="row"><label>管材彈性模數 E (GPa)<small>延性鑄鐵約 166</small></label><input type="number" id="E" step="1" value="166"></div>
+  </div>
+
+  <div class="panel">
+    <h2>2. 水池與抽水機</h2>
+    <div class="row"><label>吸水池高水位 HWL (m)</label><input type="number" id="hwl" step="0.1" value="500.0"></div>
+    <div class="row"><label>吸水池低水位 LWL (m)<small>額定揚程以此設計</small></label><input type="number" id="lwl" step="0.1" value="497.5"></div>
+    <div class="row"><label>受水池水位 (m)</label><input type="number" id="dst" step="0.1" value="565.0"></div>
+    <div class="row"><label>單台流量 (cms)</label><input type="number" id="q1" step="0.01" value="0.12"></div>
+    <div class="row"><label>同時運轉台數</label><input type="number" id="n" step="1" value="3"></div>
+    <div class="row"><label>額定揚程來源</label>
+      <select id="hrMode"><option value="auto">依系統需求自動計算</option><option value="input">自行輸入</option></select></div>
+    <div class="row" id="hrRow" style="display:none"><label>額定揚程 Hr (m)</label><input type="number" id="hr" step="0.5" value="75"></div>
+    <div class="row"><label>關斷揚程比 H₀／Hr<small>離心泵約 1.1～1.3，以性能曲線為準</small></label><input type="number" id="k0" step="0.05" value="1.2"></div>
+    <div class="row"><label>單台馬達功率 (hp)<small>選填，用於反推揚程範圍；0 表示不檢核</small></label><input type="number" id="hp" step="1" value="0"></div>
+  </div>
+
+  <div class="panel">
+    <h2>3. 停泵水錘</h2>
+    <div class="row"><label>逆止閥關閉時逆流速 Vr (m/s)<small>0 表示不計回衝；緩衝式逆止閥可降低</small></label><input type="number" id="vr" step="0.05" value="0.3"></div>
+    <p class="hint">本工具以 Joukowsky 式估算回衝壓力（ΔH = a·Vr／g），屬篩檢用。泵端停泵降壓過大時可能水柱分離，須以特徵線法軟體做正式水錘分析。</p>
+  </div>
+
+  <div class="panel">
+    <h2>4. 縱斷面</h2>
+    <div class="row"><label>高程類型</label>
+      <select id="zType"><option value="center">管中心高程</option><option value="invert">管底高程（自動加 D／2）</option></select></div>
+    <p class="hint">每行一點：<b>樁號 (m), 高程 (m)</b>，由泵端往受水池排列。樁號 0 為泵出水端。</p>
+    <textarea id="prof" rows="9">0, 500.3
+150, 512.0
+300, 524.5
+450, 533.0
+600, 540.2
+750, 549.0
+900, 558.6
+1000, 563.8</textarea>
+  </div>
+
+  <div class="panel">
+    <h2>5. 檢核點與等級</h2>
+    <p class="hint">每行一點：<b>名稱, 樁號 (m)</b>，例如凸緣、閥、伸縮接頭位置。</p>
+    <textarea id="pts" rows="5">泵出水集管凸緣, 0
+流量計井, 5
+排氣閥支管, 420
+末端制水閥, 990</textarea>
+    <h3>可選用的凸緣等級 (kgf/cm²)</h3>
+    <input type="text" id="classes" value="7.5, 10, 16">
+    <p class="hint">依自來水工程常用規定：最高使用壓力 ≤ 7.5 用 7.5K、7.6～10 用 10K、10.1 以上用 16K。1 kgf/cm² 以 10 m 水頭計。</p>
+  </div>
+
+  <div class="panel">
+    <h2>6. 試壓（選填）</h2>
+    <div class="row"><label>試驗壓力 (kgf/cm²)</label><input type="number" id="pt" step="0.5" value="10"></div>
+    <div class="row"><label>壓力計位置</label>
+      <select id="gauge"><option value="low">測試段最低點</option><option value="high">測試段最高點</option></select></div>
+  </div>
+
+  <div class="btns">
+    <button type="button" id="run">計算</button>
+    <button type="button" class="ghost" id="copy">複製設計需求文字</button>
+  </div>
+  <div class="err" id="err"></div>
+</div>
+
+<div>
+  <div class="panel">
+    <h2>設計需求</h2>
+    <div class="req" id="req">按「計算」產生結果。</div>
+  </div>
+
+  <div class="panel">
+    <h2>沿線壓力分布</h2>
+    <svg class="chart" id="chart" viewBox="0 0 760 360" role="img" aria-label="沿線壓力分布"></svg>
+  </div>
+
+  <div class="panel">
+    <h2>檢核點明細</h2>
+    <div style="overflow-x:auto"><table id="tbl"></table></div>
+  </div>
+
+  <div class="panel">
+    <h2>試壓檢核</h2>
+    <div style="overflow-x:auto"><table id="ttbl"></table></div>
+    <p class="hint" id="tnote"></p>
+  </div>
+
+  <div class="panel note">
+    <h2>計算方法</h2>
+    <p>任一點壓力水頭 = 壓頭線高程 − 管中心高程。檢核三種狀態，取最大值作為該點的設計壓力。</p>
+    <p><b>① 穩態運轉</b>：自受水池往回推算壓頭線。</p>
+    <div class="formula">hf = 10.67 · L · Q^1.852 ／ (C^1.852 · D^4.87)
+HGL(x) = WL受水池 + V²/2g + hf(L−x) + hm·(1 − x/L)，hm = ΣK·V²/2g</div>
+    <p><b>② 關斷</b>（下游閥全閉、泵仍運轉）：管內靜止，壓頭線水平。</p>
+    <div class="formula">Hr = (WL受水池 − LWL) + hf + hm
+HGL關斷 = HWL + (H₀/Hr) · Hr</div>
+    <p><b>③ 停泵後</b>：逆止閥關閉，管內承受受水池靜水頭；逆止閥回衝再疊加 Joukowsky 壓力。</p>
+    <div class="formula">a = √[(K/ρ) ／ (1 + K·D／(E·e))]，K = 2.19 GPa
+ΔH = a · Vr ／ g</div>
+    <p><b>馬力反推</b>：H = P·η ／ (ρ·g·Q)，η 取 0.75～0.80、馬達餘裕 0～15%，得額定揚程可能範圍，用來檢查水位等假設是否合理。</p>
+    <p><b>試壓</b>：管內靜止，某點壓力 = 試驗壓力 + (壓力計高程 − 該點高程)／10。壓力計設在高點時，低點會承受更高壓力。</p>
+    <div class="warn">本工具僅供初步檢核與教學參考。凸緣與管件的壓力等級、試壓方式應依契約、施工規範及 CNS 相關標準，並以抽水機實際性能曲線與正式水錘分析確認；設計責任由簽證技師負責。</div>
+  </div>
+</div>
+</main>
+
+<footer>© 儒鴻結構土木技師事務所 · Ju Hong Structural · <a href="terms.html">使用條款</a> · <a href="privacy.html">隱私權政策</a></footer>
+
+<script>
+(function(){
+  var g = 9.81, RHO = 1000, KW = 2.19e9;
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function fmt(x, d){ return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+  function interp(x, xs, ys){
+    if (x <= xs[0]) return ys[0];
+    for (var i = 1; i < xs.length; i++) if (x <= xs[i]) return ys[i-1] + (ys[i]-ys[i-1]) * (x - xs[i-1]) / (xs[i] - xs[i-1]);
+    return ys[ys.length-1];
+  }
+  function parseLines(txt, nameFirst){
+    return txt.split(/\n/).map(function(s){ return s.trim(); }).filter(Boolean).map(function(s){
+      var p = s.split(/[,，\t]/).map(function(t){ return t.trim(); });
+      return nameFirst ? { name: p[0], ch: parseFloat(p[1]) } : { ch: parseFloat(p[0]), z: parseFloat(p[1]) };
+    });
+  }
+  $('hrMode').addEventListener('change', function(){ $('hrRow').style.display = this.value === 'input' ? '' : 'none'; });
+
+  var last = null;
+
+  function calc(){
+    $('err').textContent = '';
+    var D = num('D'), C = num('C'), SK = num('K'), e = num('e') / 1000, E = num('E') * 1e9;
+    var hwl = num('hwl'), lwl = num('lwl'), dst = num('dst'), q1 = num('q1'), n = num('n'), k0 = num('k0'), vr = num('vr'), hp = num('hp');
+    var prof = parseLines($('prof').value, false).filter(function(p){ return isFinite(p.ch) && isFinite(p.z); });
+    var pts = parseLines($('pts').value, true).filter(function(p){ return p.name && isFinite(p.ch); });
+    var classes = $('classes').value.split(/[,，\s]+/).map(parseFloat).filter(isFinite).sort(function(a,b){ return a-b; });
+    if ([D,C,SK,e,E,hwl,lwl,dst,q1,n,k0,vr].some(function(v){ return !isFinite(v); })) { $('err').textContent = '請確認所有必填欄位都是數字。'; return; }
+    if (prof.length < 2) { $('err').textContent = '縱斷面至少需要兩點。'; return; }
+    prof.sort(function(a,b){ return a.ch - b.ch; });
+    var off = $('zType').value === 'invert' ? D / 2 : 0;
+    var xs = prof.map(function(p){ return p.ch; }), zs = prof.map(function(p){ return p.z + off; });
+    var L = xs[xs.length-1] - xs[0], x0 = xs[0];
+    if (L <= 0) { $('err').textContent = '縱斷面樁號需遞增。'; return; }
+
+    var Q = q1 * n, A = Math.PI * D * D / 4, v = Q / A, vh = v * v / (2 * g);
+    var hf = function(len){ return 10.67 * len * Math.pow(Q, 1.852) / (Math.pow(C, 1.852) * Math.pow(D, 4.87)); };
+    var hfT = hf(L), hm = SK * vh;
+    var Hreq = (dst - lwl) + hfT + hm;
+    var Hr = $('hrMode').value === 'input' ? num('hr') : Hreq;
+    var H0 = k0 * Hr, hglShut = hwl + H0;
+    var a = Math.sqrt((KW / RHO) / (1 + KW * D / (E * e)));
+    var dHs = a * vr / g;
+    var statLvl = Math.max(dst, hwl);
+
+    function at(ch){
+      var z = interp(ch, xs, zs), s = ch - x0;
+      var hgl = dst + vh + hf(L - s) + hm * (1 - s / L);
+      var st = hgl - z, sh = hglShut - z, sta = statLvl - z, slam = sta + dHs;
+      var mx = Math.max(st, sh, slam);
+      var gov = mx === sh ? '關斷' : (mx === slam ? '停泵回衝' : '穩態');
+      return { z: z, st: st, sh: sh, sta: sta, slam: slam, mx: mx, gov: gov };
+    }
+    function need(p){ var kg = p / 10; for (var i = 0; i < classes.length; i++) if (kg <= classes[i] + 1e-9) return classes[i]; return null; }
+
+    var res = pts.map(function(p){ var r = at(p.ch); r.name = p.name; r.ch = p.ch; r.cls = need(r.mx); return r; });
+
+    // 沿線包絡與分區
+    var N = 200, line = [];
+    for (var i = 0; i <= N; i++){ var ch = x0 + L * i / N; var r = at(ch); r.ch = ch; r.cls = need(r.mx); line.push(r); }
+    var zones = [];
+    line.forEach(function(r){
+      var c = r.cls === null ? '超出' : r.cls;
+      if (!zones.length || zones[zones.length-1].c !== c){ if (zones.length) zones[zones.length-1].to = r.ch; zones.push({ c: c, from: r.ch, to: r.ch }); }
+      else zones[zones.length-1].to = r.ch;
+    });
+
+    // 馬力反推
+    var hpTxt = '';
+    if (isFinite(hp) && hp > 0){
+      var P = hp * 745.7;
+      var Hlo = P / 1.15 * 0.75 / (RHO * g * q1), Hhi = P * 0.80 / (RHO * g * q1);
+      var inside = Hreq >= Hlo && Hreq <= Hhi;
+      hpTxt = '馬力檢核：單台 ' + fmt(hp,0) + ' hp、Q=' + fmt(q1,3) + ' cms，反推額定揚程約 ' + fmt(Hlo,0) + '～' + fmt(Hhi,0) + ' m；系統需求 ' + fmt(Hreq,1) + ' m' + (inside ? '，落在範圍內，水位假設與馬力一致。' : '，不在範圍內，請檢查水位、流量或運轉台數。');
+    }
+
+    // 試壓
+    var pt = num('pt'), tRows = [], tnote = '';
+    if (isFinite(pt) && pt > 0){
+      var zmin = Math.min.apply(null, zs), zmax = Math.max.apply(null, zs);
+      var zg = $('gauge').value === 'low' ? zmin : zmax;
+      tRows = res.map(function(r){ return { name: r.name, ch: r.ch, p: pt + (zg - r.z) / 10, cls: r.cls }; });
+      var pLow = pt + (zg - zmin) / 10, pHigh = pt + (zg - zmax) / 10;
+      tnote = '壓力計設於' + ($('gauge').value === 'low' ? '最低點' : '最高點') + '：最低點承受 ' + fmt(pLow,1) + '、最高點承受 ' + fmt(pHigh,1) + ' kgf/cm²（全段高差 ' + fmt(zmax - zmin,1) + ' m）。';
+    }
+
+    // 設計需求文字
+    var t = [];
+    t.push('【系統】Q = ' + fmt(Q,3) + ' cms（' + fmt(n,0) + ' 台 × ' + fmt(q1,3) + '），V = ' + fmt(v,2) + ' m/s，管長 ' + fmt(L,0) + ' m');
+    t.push('　摩擦損失 ' + fmt(hfT,2) + ' m，局部損失 ' + fmt(hm,2) + ' m，系統需求揚程 ' + fmt(Hreq,1) + ' m' + ($('hrMode').value === 'input' ? '（採用輸入額定揚程 ' + fmt(Hr,1) + ' m）' : ''));
+    t.push('　關斷揚程 ' + fmt(H0,1) + ' m，關斷壓頭線 EL ' + fmt(hglShut,1) + ' m；波速 a = ' + fmt(a,0) + ' m/s，回衝 ΔH = ' + fmt(dHs,1) + ' m');
+    if (hpTxt) t.push('　' + hpTxt);
+    t.push('');
+    t.push('【各檢核點所需壓力等級】');
+    res.forEach(function(r){
+      var hint = '';
+      if (r.gov === '停泵回衝'){
+        var c2 = need(Math.max(r.st, r.sh));
+        if (c2 !== null && (r.cls === null || c2 < r.cls)) hint = '；若以緩衝式逆止閥或水錘防護把回衝壓力壓低，可降為 ' + c2 + 'K（關斷 ' + fmt(r.sh/10,1) + '）';
+      }
+      t.push('・' + r.name + '（' + fmt(r.ch,1) + ' m）：最大 ' + fmt(r.mx/10,1) + ' kgf/cm²，由' + r.gov + '控制 → ' + (r.cls === null ? '超過最高等級，須提高等級或加設洩壓／水錘防護' : '需 ' + r.cls + 'K 以上') + hint);
+    });
+    t.push('');
+    t.push('【沿線分區】');
+    zones.forEach(function(zn){ t.push('・' + fmt(zn.from,0) + '～' + fmt(zn.to,0) + ' m：' + (zn.c === '超出' ? '超過最高等級' : zn.c + 'K')); });
+    if (tnote){ t.push(''); t.push('【試壓】' + tnote); }
+    $('req').textContent = t.join('\n');
+
+    // 明細表
+    var h = '<tr><th>檢核點</th><th>樁號 (m)</th><th>管中心 EL</th><th>穩態</th><th>關斷</th><th>停泵靜水</th><th>回衝後</th><th>最大</th><th>控制狀態</th><th>所需等級</th></tr>';
+    res.forEach(function(r){
+      h += '<tr><td>' + esc(r.name) + '</td><td>' + fmt(r.ch,1) + '</td><td>' + fmt(r.z,2) + '</td><td>' + fmt(r.st/10,2) + '</td><td>' + fmt(r.sh/10,2) + '</td><td>' + fmt(r.sta/10,2) + '</td><td>' + fmt(r.slam/10,2) + '</td><td><b>' + fmt(r.mx/10,2) + '</b></td><td>' + r.gov + '</td><td class="' + (r.cls === null ? 'ng' : 'ok') + '">' + (r.cls === null ? '超出' : r.cls + 'K') + '</td></tr>';
+    });
+    $('tbl').innerHTML = h + '<tr><td colspan="10" style="text-align:left;color:#8C8576;font-size:12px;">壓力單位 kgf/cm²（1 kgf/cm² ≈ 10 m 水頭）</td></tr>';
+
+    var th = '<tr><th>檢核點</th><th>樁號 (m)</th><th>試壓時壓力 (kgf/cm²)</th><th>設計所需等級</th></tr>';
+    tRows.forEach(function(r){ th += '<tr><td>' + esc(r.name) + '</td><td>' + fmt(r.ch,1) + '</td><td>' + fmt(r.p,2) + '</td><td>' + (r.cls === null ? '超出' : r.cls + 'K') + '</td></tr>'; });
+    $('ttbl').innerHTML = tRows.length ? th : '';
+    $('tnote').textContent = tnote;
+
+    drawChart(line, res, classes, x0, L);
+    last = t.join('\n');
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+
+  function drawChart(line, res, classes, x0, L){
+    var W = 760, H = 360, l = 56, r = 70, t0 = 20, b = 46;
+    var pmax = Math.max.apply(null, line.map(function(p){ return p.mx / 10; }).concat(classes.slice(-1)));
+    pmax = Math.ceil((pmax + 0.5) / 2) * 2;
+    var X = function(ch){ return l + (ch - x0) / L * (W - l - r); };
+    var Y = function(p){ return H - b - p / pmax * (H - b - t0); };
+    var s = '';
+    for (var p = 0; p <= pmax; p += 2) s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(p) + '" y2="' + Y(p) + '" stroke="#EFEBE2"/><text x="' + (l - 8) + '" y="' + (Y(p) + 4) + '" text-anchor="end" font-size="11" fill="#8C8576">' + p + '</text>';
+    for (var k = 0; k <= 5; k++){ var ch = x0 + L * k / 5; s += '<text x="' + X(ch) + '" y="' + (H - b + 18) + '" text-anchor="middle" font-size="11" fill="#8C8576">' + Math.round(ch) + '</text>'; }
+    s += '<text x="' + ((l + W - r) / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="11.5" fill="#6B6557">樁號 (m)　縱軸：壓力 (kgf/cm²)</text>';
+    classes.forEach(function(c){ if (c <= pmax) s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(c) + '" y2="' + Y(c) + '" stroke="#9A7B2A" stroke-dasharray="5 4"/><text x="' + (W - r + 6) + '" y="' + (Y(c) + 4) + '" font-size="11.5" fill="#7E641F">' + c + 'K</text>'; });
+    function pl(key, col, w){ return '<polyline fill="none" stroke="' + col + '" stroke-width="' + w + '" points="' + line.map(function(p){ return X(p.ch) + ',' + Y(Math.max(p[key], 0) / 10); }).join(' ') + '"/>'; }
+    s += pl('st', '#B8B2A3', 2) + pl('slam', '#8FB3D9', 1.5) + pl('sh', '#1F5FA8', 2.5);
+    res.forEach(function(rr){
+      var over = rr.cls === null || rr.cls > classes[0];
+      s += '<circle cx="' + X(rr.ch) + '" cy="' + Y(rr.mx / 10) + '" r="5.5" fill="' + (over ? '#B54434' : '#3F8A55') + '" stroke="#211F19"><title>' + esc(rr.name) + '：' + fmt(rr.mx/10,1) + ' kgf/cm²</title></circle>';
+    });
+    s += '<g font-size="11.5"><line x1="' + (l + 8) + '" x2="' + (l + 28) + '" y1="' + (t0 + 4) + '" y2="' + (t0 + 4) + '" stroke="#1F5FA8" stroke-width="2.5"/><text x="' + (l + 32) + '" y="' + (t0 + 8) + '" fill="#211F19">關斷</text>'
+      + '<line x1="' + (l + 70) + '" x2="' + (l + 90) + '" y1="' + (t0 + 4) + '" y2="' + (t0 + 4) + '" stroke="#8FB3D9" stroke-width="1.5"/><text x="' + (l + 94) + '" y="' + (t0 + 8) + '" fill="#211F19">停泵回衝</text>'
+      + '<line x1="' + (l + 160) + '" x2="' + (l + 180) + '" y1="' + (t0 + 4) + '" y2="' + (t0 + 4) + '" stroke="#B8B2A3" stroke-width="2"/><text x="' + (l + 184) + '" y="' + (t0 + 8) + '" fill="#211F19">穩態</text>'
+      + '<circle cx="' + (l + 232) + '" cy="' + (t0 + 4) + '" r="5" fill="#B54434"/><text x="' + (l + 242) + '" y="' + (t0 + 8) + '" fill="#211F19">需高於最低等級</text>'
+      + '<circle cx="' + (l + 350) + '" cy="' + (t0 + 4) + '" r="5" fill="#3F8A55"/><text x="' + (l + 360) + '" y="' + (t0 + 8) + '" fill="#211F19">最低等級即可</text></g>';
+    $('chart').innerHTML = s;
+  }
+
+  $('run').addEventListener('click', calc);
+  $('copy').addEventListener('click', function(){
+    if (!last) calc();
+    if (!last) return;
+    try { navigator.clipboard.writeText(last); this.textContent = '已複製'; var b = this; setTimeout(function(){ b.textContent = '複製設計需求文字'; }, 1500); }
+    catch (err) { $('err').textContent = '瀏覽器不允許自動複製，請手動選取上方文字。'; }
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
