@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管線止推墩（推力座）設計 · 工程計算中心 · Ju Hong Structural</title>
+<meta name="description" content="輸入管外徑、設計壓力與管件型式，計算彎管、盲端、漸縮管的靜水推力，求承壓式止推墩所需承壓面積與寬度，或凸彎重力式止推墩所需混凝土體積。">
+<link rel="canonical" href="https://juhongstructural.com/thrust-block.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-23YS9T7EEK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-23YS9T7EEK');
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="管線止推墩（推力座）設計 · 工程計算中心">
+<meta property="og:description" content="彎管、盲端、漸縮管推力與止推墩承壓面積、重力式混凝土體積，依 AWWA M41 方法。">
+<meta property="og:url" content="https://juhongstructural.com/thrust-block.html">
+<meta property="og:image" content="https://juhongstructural.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{min-height:100%;background:#F8F6F0;color:#211F19;font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+header{border-bottom:1px solid #E4DFD1;background:#fff;}
+.nav{max-width:1180px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.brand-icon{font-size:22px;}
+.brand-text-sub{font-family:"Archivo",sans-serif;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#9A7B2A;}
+.brand-text-main{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:600;color:#0A1A33;}
+.back-link{font-size:13px;font-weight:500;color:#143257;text-decoration:none;}
+.back-link:hover{text-decoration:underline;}
+.hero{background:linear-gradient(135deg,#0A1A33,#143257);padding:40px 28px 34px;border-bottom:2px solid #C9A24A;}
+.hero-inner{max-width:1180px;margin:0 auto;}
+.hero-eyebrow{font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#D9B96E;margin-bottom:10px;}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:30px;line-height:1.3;font-weight:600;color:#fff;margin-bottom:10px;}
+.hero p{font-size:14.5px;line-height:1.9;color:#C9C4B4;max-width:80ch;}
+main{max-width:1180px;margin:0 auto;padding:32px 28px 80px;display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start;}
+main>div{min-width:0;}
+@media(max-width:960px){main{grid-template-columns:1fr;padding:24px 16px 60px;}}
+@media(max-width:480px){.row{grid-template-columns:1fr 110px;}.panel{padding:16px 14px;}}
+.panel{background:#fff;border:1px solid #E4DFD1;border-radius:10px;padding:18px 20px;margin-bottom:18px;}
+.panel h2{font-family:"Noto Serif TC",serif;font-size:17px;font-weight:600;color:#0A1A33;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #C9A24A;}
+.panel h3{font-size:14px;font-weight:700;color:#143257;margin:14px 0 8px;}
+.row{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;margin-bottom:8px;}
+.row label{font-size:13px;color:#3A362E;line-height:1.4;}
+.row label small{display:block;color:#8C8576;font-size:11.5px;}
+input[type=number],input[type=text],select,textarea{width:100%;padding:7px 9px;border:1px solid #CBC5B6;border-radius:5px;font-family:"Archivo","Noto Sans TC",sans-serif;font-size:13px;background:#FDFCF8;color:#211F19;}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;resize:vertical;}
+input:focus,select:focus,textarea:focus{outline:2px solid #C9A24A;outline-offset:0;border-color:#C9A24A;}
+.hint{font-size:12px;color:#8C8576;line-height:1.6;margin:4px 0 8px;}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+button{font-family:"Noto Sans TC",sans-serif;font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:5px;border:1px solid #0A1A33;background:#0A1A33;color:#fff;cursor:pointer;}
+button.ghost{background:#fff;color:#143257;border-color:#CBC5B6;}
+button:hover{opacity:.92;}
+.req{background:#FBF7EC;border:1px solid #E3CE96;border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.9;white-space:pre-wrap;color:#211F19;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;}
+th,td{padding:7px 8px;border-bottom:1px solid #EFEBE2;text-align:right;font-variant-numeric:tabular-nums;}
+th{background:#F4F1E8;color:#143257;font-weight:700;font-size:12.5px;}
+th:first-child,td:first-child{text-align:left;}
+td.ok{color:#2F6B3F;font-weight:700;}
+td.ng{color:#9B3A2E;font-weight:700;}
+.chart{width:100%;height:auto;display:block;margin-top:6px;}
+.note{font-size:13px;line-height:1.85;color:#3A362E;}
+.note p{margin-bottom:8px;}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#F4F1E8;border-radius:5px;padding:8px 10px;margin:6px 0 10px;overflow-x:auto;white-space:pre;}
+.warn{background:#FCF1EF;border:1px solid #E7B9B1;color:#7A2E24;border-radius:8px;padding:10px 14px;font-size:12.5px;line-height:1.8;margin-top:10px;}
+.err{color:#9B3A2E;font-size:13px;margin-top:8px;}
+footer{max-width:1180px;margin:0 auto;padding:0 28px 40px;font-size:12px;color:#8C8576;line-height:1.8;}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:6px;}
+.big div{background:#F4F1E8;border-radius:8px;padding:10px 12px;}
+.big b{display:block;font-family:"Archivo",sans-serif;font-size:21px;color:#0A1A33;}
+.big span{font-size:12px;color:#5C5442;}
+.verdict{font-weight:700;}
+.verdict.ok{color:#2F6B3F;}.verdict.ng{color:#9B3A2E;}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand">
+      <div class="brand-icon">📐</div>
+      <div>
+        <div class="brand-text-sub">Ju Hong Structural</div>
+        <div class="brand-text-main">工程計算中心</div>
+      </div>
+    </a>
+    <a href="index.html#sec-hydraulics" class="back-link">← 返回水利計算工具</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Hydraulics · Thrust Block</div>
+    <h1>管線止推墩（推力座）設計</h1>
+    <p>輸入管外徑、設計壓力與管件型式，計算彎管、盲端（塞頭、T 管分支）、漸縮管的靜水推力，並求承壓式止推墩所需的承壓面積與寬度；凸彎則求重力式止推墩所需混凝土體積。</p>
+  </div>
+</section>
+
+<main>
+<div>
+  <div class="panel">
+    <h2>1. 管件與壓力</h2>
+    <div class="row"><label>管件型式</label>
+      <select id="type"><option value="bend">彎管</option><option value="dead">管端塞頭／T 管分支（盲端）</option><option value="reducer">漸縮管</option></select></div>
+    <div class="row" id="angRow"><label>彎管角度 Δ (°)</label>
+      <select id="ang"><option value="11.25">11¼°</option><option value="22.5">22½°</option><option value="45" selected>45°</option><option value="90">90°</option><option value="c">自行輸入</option></select></div>
+    <div class="row" id="angcRow" style="display:none"><label>角度 (°)</label><input type="number" id="angc" step="0.5" value="30"></div>
+    <div class="row" id="oriRow"><label>彎管方向</label>
+      <select id="ori"><option value="h">水平彎（推力水平）</option><option value="down">豎彎、推力向下（凹彎）</option><option value="up">豎彎、推力向上（凸彎）</option></select></div>
+    <div class="row"><label>管外徑 D (mm)<small>推入式接頭建議用管外徑</small></label><input type="number" id="od" step="1" value="635"></div>
+    <div class="row" id="od2Row" style="display:none"><label>小端管外徑 D₂ (mm)</label><input type="number" id="od2" step="1" value="429"></div>
+    <div class="row"><label>設計壓力 P (kgf/cm²)<small>一般取試驗壓力與最大使用壓力（含水錘）的大值</small></label><input type="number" id="p" step="0.5" value="10"></div>
+  </div>
+
+  <div class="panel">
+    <h2>2. 土壤與止推墩</h2>
+    <div class="row" id="soilRow"><label>承壓土層</label>
+      <select id="soil">
+        <option value="48">軟弱黏土（約 48 kPa）</option>
+        <option value="72">粉土（約 72 kPa）</option>
+        <option value="144" selected>砂質粉土（約 144 kPa）</option>
+        <option value="192">砂（約 192 kPa）</option>
+        <option value="287">砂質黏土（約 287 kPa）</option>
+        <option value="431">硬黏土（約 431 kPa）</option>
+        <option value="c">自行輸入</option>
+      </select></div>
+    <div class="row" id="sbRow" style="display:none"><label>容許承壓 σa (kPa)</label><input type="number" id="sb" step="5" value="100"></div>
+    <p class="hint" id="soilHint">常見參考值（AWWA／管材手冊所引之安全承壓值），應以地質調查與鑽探結果為準。泥炭、有機土不可用承壓式止推墩。</p>
+    <div class="row"><label>安全係數 SF</label><input type="number" id="sf" step="0.1" value="1.5"></div>
+    <div class="row" id="hRow"><label>承壓面高度 h (m)<small>不宜小於管外徑，且不超出未擾動土範圍</small></label><input type="number" id="h" step="0.05" value="1.2"></div>
+    <div class="row" id="gcRow" style="display:none"><label>混凝土單位重 γc (kN/m³)</label><input type="number" id="gc" step="0.5" value="23.5"></div>
+  </div>
+
+  <div class="btns">
+    <button type="button" id="run">計算</button>
+    <button type="button" class="ghost" id="copy">複製設計需求文字</button>
+  </div>
+  <div class="err" id="err"></div>
+</div>
+
+<div>
+  <div class="panel">
+    <h2>設計需求</h2>
+    <div class="req" id="req">按「計算」產生結果。</div>
+  </div>
+  <div class="panel">
+    <h2>結果</h2>
+    <div class="big" id="big"></div>
+    <svg class="chart" id="chart" viewBox="0 0 560 300" role="img" aria-label="推力方向與止推墩示意"></svg>
+  </div>
+  <div class="panel">
+    <h2>計算明細</h2>
+    <div style="overflow-x:auto"><table id="tbl"></table></div>
+  </div>
+  <div class="panel note">
+    <h2>計算方法</h2>
+    <p>依 AWWA M41（延性鑄鐵管）與 AWWA M9（混凝土壓力管）的推力計算方式，靜水推力等於管內壓力乘管斷面積在不平衡方向的合力。</p>
+    <div class="formula">A = π·D²／4，P(kPa) = P(kgf/cm²) × 98.07
+彎管：T = 2·P·A·sin(Δ／2)，方向沿彎角平分線指向外側
+盲端／T 管：T = P·A
+漸縮管：T = P·(A₁ − A₂)，指向小端</div>
+    <p><b>承壓式止推墩</b>（水平彎、凹彎、盲端、漸縮管）：靠止推墩背面的未擾動土承壓。</p>
+    <div class="formula">需要承壓面積 Ab = SF·T／σa
+承壓面寬度 b = Ab／h</div>
+    <p><b>重力式止推墩</b>（凸彎、推力向上）：靠混凝土自重抵抗，保守不計上方覆土與管內水重。</p>
+    <div class="formula">需要重量 W = SF·T，混凝土體積 V = W／γc</div>
+    <p>水流動量造成的推力在一般流速（3 m/s 以下）遠小於壓力推力，本工具不計。</p>
+    <div class="warn">本工具僅供初步檢核與教學參考。止推墩須澆置在未擾動原土上，承壓面垂直於推力方向；鄰近有後續開挖、軟弱土或空間不足時，應改用束縛接頭並依 AWWA M41 計算束縛長度。土壤容許承壓應以地質調查為準；設計責任由簽證技師負責。</div>
+  </div>
+
+</div>
+</main>
+
+<footer>© 儒鴻結構土木技師事務所 · Ju Hong Structural · <a href="terms.html">使用條款</a> · <a href="privacy.html">隱私權政策</a></footer>
+
+<script>
+(function(){
+  var KGF = 98.0665;
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function fmt(x, d){ if(!isFinite(x)) return '–'; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function copyReq(){
+    var t = $('req').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ $('copy').textContent = '已複製'; setTimeout(function(){ $('copy').textContent = '複製設計需求文字'; }, 1500); });
+  }
+
+  function compute(i){
+    if (!(i.od > 0) || !(i.p > 0) || !(i.sf > 0)) throw new Error('請輸入正值的管外徑、壓力與安全係數。');
+    var A = Math.PI / 4 * Math.pow(i.od / 1000, 2), P = i.p * KGF, T, A2 = 0;
+    if (i.type === 'bend') {
+      if (!(i.ang > 0 && i.ang <= 180)) throw new Error('彎管角度須介於 0～180°。');
+      T = 2 * P * A * Math.sin(i.ang * Math.PI / 360);
+    } else if (i.type === 'dead') {
+      T = P * A;
+    } else {
+      if (!(i.od2 > 0 && i.od2 < i.od)) throw new Error('小端管外徑須大於 0 且小於大端。');
+      A2 = Math.PI / 4 * Math.pow(i.od2 / 1000, 2);
+      T = P * (A - A2);
+    }
+    var r = { A: A, A2: A2, P: P, T: T, Treq: T * i.sf };
+    if (i.type === 'bend' && i.ori === 'up') {
+      if (!(i.gc > 0)) throw new Error('請輸入混凝土單位重。');
+      r.mode = 'gravity'; r.W = r.Treq; r.V = r.W / i.gc;
+    } else {
+      if (!(i.sb > 0)) throw new Error('土壤容許承壓須大於 0。');
+      if (!(i.h > 0)) throw new Error('請輸入承壓面高度。');
+      r.mode = 'bearing'; r.Ab = r.Treq / i.sb; r.b = r.Ab / i.h;
+    }
+    return r;
+  }
+  window.ThrustBlock = { compute: compute };
+
+  function read(){
+    var ang = $('ang').value === 'c' ? num('angc') : parseFloat($('ang').value);
+    var sb = $('soil').value === 'c' ? num('sb') : parseFloat($('soil').value);
+    return { type: $('type').value, ang: ang, ori: $('ori').value, od: num('od'), od2: num('od2'), p: num('p'), sb: sb, sf: num('sf'), h: num('h'), gc: num('gc') };
+  }
+  function sync(){
+    var t = $('type').value, bend = t === 'bend', up = bend && $('ori').value === 'up';
+    $('angRow').style.display = bend ? '' : 'none';
+    $('angcRow').style.display = bend && $('ang').value === 'c' ? '' : 'none';
+    $('oriRow').style.display = bend ? '' : 'none';
+    $('od2Row').style.display = t === 'reducer' ? '' : 'none';
+    $('soilRow').style.display = up ? 'none' : '';
+    $('sbRow').style.display = !up && $('soil').value === 'c' ? '' : 'none';
+    $('soilHint').style.display = up ? 'none' : '';
+    $('hRow').style.display = up ? 'none' : '';
+    $('gcRow').style.display = up ? '' : 'none';
+  }
+  ['type','ang','ori','soil'].forEach(function(id){ $(id).addEventListener('change', sync); });
+
+  function drawing(i, r){
+    var s = '<rect x="0" y="0" width="560" height="300" fill="#FDFCF8"/>';
+    var pipe = 'stroke="#143257" stroke-width="16" stroke-linecap="butt" fill="none"';
+    var cx = 280, cy = 160;
+    var arrow = function(x1, y1, x2, y2){
+      var a = Math.atan2(y2 - y1, x2 - x1), L = 14;
+      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#9B3A2E" stroke-width="3"/>' +
+        '<polygon points="' + x2 + ',' + y2 + ' ' + (x2 - L * Math.cos(a - 0.4)) + ',' + (y2 - L * Math.sin(a - 0.4)) + ' ' + (x2 - L * Math.cos(a + 0.4)) + ',' + (y2 - L * Math.sin(a + 0.4)) + '" fill="#9B3A2E"/>';
+    };
+    var lbl = 'T = ' + fmt(r.T, 1) + ' kN';
+    if (i.type === 'bend') {
+      var d = i.ang * Math.PI / 180, L = 150;
+      var x0 = cx - L, y0 = cy, x2 = cx + L * Math.cos(d), y2 = cy - L * Math.sin(d);
+      s += '<path d="M' + x0 + ',' + y0 + ' L' + cx + ',' + cy + ' L' + x2 + ',' + y2 + '" ' + pipe + '/>';
+      var ux = Math.sin(d / 2), uy = Math.cos(d / 2);
+      var bx = cx + ux * 46, by = cy + uy * 46;
+      var ang = Math.atan2(uy, ux) * 180 / Math.PI - 90;
+      s += '<g transform="translate(' + bx + ',' + by + ') rotate(' + ang + ')"><rect x="-70" y="-20" width="140" height="40" fill="#D8D2C2" stroke="#8C8576" stroke-dasharray="4 3"/><text x="0" y="5" text-anchor="middle" font-size="12" fill="#3A362E">止推墩</text></g>';
+      s += arrow(cx, cy, cx + ux * 120, cy + uy * 120);
+      s += '<text x="' + (cx + ux * 126 + 6) + '" y="' + (cy + uy * 126 + 4) + '" font-size="13" fill="#9B3A2E" font-weight="700">' + lbl + '</text>';
+      var oriTxt = { h: '平面圖（水平彎）', down: '縱斷面（凹彎，推力向下）', up: '縱斷面（凸彎，推力向上，圖示上下顛倒）' }[i.ori];
+      s += '<text x="16" y="24" font-size="13" fill="#143257" font-weight="700">' + oriTxt + '，Δ = ' + fmt(i.ang, 2) + '°</text>';
+    } else {
+      var x1 = 90, x2b = 330;
+      if (i.type === 'dead') {
+        s += '<line x1="' + x1 + '" y1="' + cy + '" x2="' + x2b + '" y2="' + cy + '" ' + pipe + '/>';
+        s += '<rect x="' + x2b + '" y="' + (cy - 14) + '" width="10" height="28" fill="#143257"/>';
+        s += '<text x="16" y="24" font-size="13" fill="#143257" font-weight="700">管端塞頭／T 管分支</text>';
+      } else {
+        s += '<line x1="' + x1 + '" y1="' + cy + '" x2="' + (x2b - 40) + '" y2="' + cy + '" ' + pipe + '/>';
+        s += '<polygon points="' + (x2b - 40) + ',' + (cy - 8) + ' ' + x2b + ',' + (cy - 5) + ' ' + x2b + ',' + (cy + 5) + ' ' + (x2b - 40) + ',' + (cy + 8) + '" fill="#143257"/>';
+        s += '<line x1="' + x2b + '" y1="' + cy + '" x2="' + (x2b + 80) + '" y2="' + cy + '" stroke="#143257" stroke-width="10"/>';
+        s += '<text x="16" y="24" font-size="13" fill="#143257" font-weight="700">漸縮管（推力指向小端）</text>';
+      }
+      s += '<rect x="' + (x2b + 14) + '" y="' + (cy - 60) + '" width="40" height="120" fill="#D8D2C2" stroke="#8C8576" stroke-dasharray="4 3"/>';
+      s += '<text x="' + (x2b + 34) + '" y="' + (cy + 80) + '" text-anchor="middle" font-size="12" fill="#3A362E">止推墩</text>';
+      s += arrow(x2b - 110, cy - 40, x2b - 10, cy - 40);
+      s += '<text x="' + (x2b - 110) + '" y="' + (cy - 50) + '" font-size="13" fill="#9B3A2E" font-weight="700">' + lbl + '</text>';
+    }
+    return s;
+  }
+
+  var last = null;
+  function run(){
+    $('err').textContent = '';
+    var i = read(), r;
+    try { r = compute(i); } catch (e) { $('err').textContent = e.message; return; }
+    last = { i: i, r: r };
+    var name = i.type === 'bend' ? (fmt(i.ang, 2).replace(/\.?0+$/, '') + '° ' + ({ h: '水平彎管', down: '豎彎管（凹彎）', up: '豎彎管（凸彎）' }[i.ori]))
+             : i.type === 'dead' ? '管端塞頭／T 管分支' : '漸縮管（' + fmt(i.od, 0) + '→' + fmt(i.od2, 0) + ' mm）';
+    var lines = [];
+    lines.push(name + '，管外徑 ' + fmt(i.od, 0) + ' mm，設計壓力 ' + fmt(i.p, 1) + ' kgf/cm²：');
+    lines.push('推力 T = ' + fmt(r.T, 1) + ' kN（' + fmt(r.T / 9.80665, 1) + ' tf），' + (i.type === 'bend' ? '方向沿彎角平分線指向外側。' : i.type === 'dead' ? '方向沿管軸指向盲端。' : '方向沿管軸指向小端。'));
+    if (r.mode === 'bearing') {
+      lines.push('乘安全係數 ' + fmt(i.sf, 2) + ' 後 ' + fmt(r.Treq, 1) + ' kN，止推墩承壓面積需 ≥ ' + fmt(r.Ab, 2) + ' m²（土壤容許承壓 ' + fmt(i.sb, 0) + ' kPa）。');
+      lines.push('承壓面高度 ' + fmt(i.h, 2) + ' m 時，承壓面寬度需 ≥ ' + fmt(r.b, 2) + ' m。');
+      lines.push('止推墩須澆置於未擾動原土上，承壓面與推力方向垂直，管件接頭與螺栓保持外露以便檢修。');
+    } else {
+      lines.push('乘安全係數 ' + fmt(i.sf, 2) + ' 後需抵抗 ' + fmt(r.W, 1) + ' kN 上浮力，重力式止推墩混凝土體積需 ≥ ' + fmt(r.V, 2) + ' m³（γc = ' + fmt(i.gc, 1) + ' kN/m³，未計覆土）。');
+      lines.push('管件須以錨筋或束帶確實繫固於止推墩。');
+    }
+    var warn = [];
+    if (r.mode === 'bearing' && i.h * 1000 < i.od) warn.push('承壓面高度小於管外徑，建議至少等於管外徑。');
+    if (r.mode === 'bearing' && i.sb < 50) warn.push('土壤容許承壓偏低，承壓式止推墩可能不可行，建議改用束縛接頭。');
+    if (warn.length) lines.push('注意：' + warn.join(''));
+    $('req').textContent = lines.join('\n');
+
+    var big = '<div><b>' + fmt(r.T, 1) + '</b><span>推力 T (kN)</span></div><div><b>' + fmt(r.T / 9.80665, 1) + '</b><span>推力 T (tf)</span></div>';
+    big += r.mode === 'bearing' ? '<div><b>' + fmt(r.Ab, 2) + '</b><span>需要承壓面積 (m²)</span></div><div><b>' + fmt(r.b, 2) + '</b><span>承壓面寬度 (m)</span></div>'
+                                : '<div><b>' + fmt(r.V, 2) + '</b><span>混凝土體積 (m³)</span></div>';
+    $('big').innerHTML = big;
+    $('chart').innerHTML = drawing(i, r);
+
+    var rows = [['管斷面積 A', fmt(r.A, 4), 'm²']];
+    if (i.type === 'reducer') rows.push(['小端斷面積 A₂', fmt(r.A2, 4), 'm²']);
+    rows.push(['設計壓力 P', fmt(r.P, 1), 'kPa']);
+    if (i.type === 'bend') rows.push(['sin(Δ／2)', fmt(Math.sin(i.ang * Math.PI / 360), 4), '']);
+    rows.push(['推力 T', fmt(r.T, 2), 'kN']);
+    rows.push(['SF·T', fmt(r.Treq, 2), 'kN']);
+    if (r.mode === 'bearing') {
+      rows.push(['土壤容許承壓 σa', fmt(i.sb, 0), 'kPa']);
+      rows.push(['需要承壓面積 Ab', fmt(r.Ab, 3), 'm²']);
+      rows.push(['承壓面高度 h', fmt(i.h, 2), 'm']);
+      rows.push(['承壓面寬度 b', fmt(r.b, 2), 'm']);
+    } else {
+      rows.push(['混凝土單位重 γc', fmt(i.gc, 1), 'kN/m³']);
+      rows.push(['需要混凝土體積 V', fmt(r.V, 3), 'm³']);
+    }
+    $('tbl').innerHTML = '<tr><th>項目</th><th>數值</th><th>單位</th></tr>' + rows.map(function(x){ return '<tr><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td><td>' + esc(x[2]) + '</td></tr>'; }).join('');
+  }
+  $('run').addEventListener('click', run);
+  $('copy').addEventListener('click', copyReq);
+  sync(); run();
+})();
+</script>
+</body>
+</html>
