@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>混凝土試體強度合格判定 · 工程計算中心 · Ju Hong Structural</title>
+<meta name="description" content="貼上各組混凝土圓柱試體抗壓強度，依 ACI 318-19 26.12.3.1 逐組檢核連續三組平均與單組下限，並列出同組試體差異、平均與標準差。">
+<link rel="canonical" href="https://juhongstructural.com/concrete-strength-acceptance.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-23YS9T7EEK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-23YS9T7EEK');
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="混凝土試體強度合格判定 · 工程計算中心">
+<meta property="og:description" content="連續三組平均 ≥ f′c、單組 ≥ f′c − 35（或 0.9f′c）逐組判定，附同組試體差異與統計。">
+<meta property="og:url" content="https://juhongstructural.com/concrete-strength-acceptance.html">
+<meta property="og:image" content="https://juhongstructural.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{min-height:100%;background:#F8F6F0;color:#211F19;font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+header{border-bottom:1px solid #E4DFD1;background:#fff;}
+.nav{max-width:1180px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.brand-icon{font-size:22px;}
+.brand-text-sub{font-family:"Archivo",sans-serif;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#9A7B2A;}
+.brand-text-main{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:600;color:#0A1A33;}
+.back-link{font-size:13px;font-weight:500;color:#143257;text-decoration:none;}
+.back-link:hover{text-decoration:underline;}
+.hero{background:linear-gradient(135deg,#0A1A33,#143257);padding:40px 28px 34px;border-bottom:2px solid #C9A24A;}
+.hero-inner{max-width:1180px;margin:0 auto;}
+.hero-eyebrow{font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#D9B96E;margin-bottom:10px;}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:30px;line-height:1.3;font-weight:600;color:#fff;margin-bottom:10px;}
+.hero p{font-size:14.5px;line-height:1.9;color:#C9C4B4;max-width:80ch;}
+main{max-width:1180px;margin:0 auto;padding:32px 28px 80px;display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start;}
+main>div{min-width:0;}
+@media(max-width:960px){main{grid-template-columns:1fr;padding:24px 16px 60px;}}
+@media(max-width:480px){.row{grid-template-columns:1fr 110px;}.panel{padding:16px 14px;}}
+.panel{background:#fff;border:1px solid #E4DFD1;border-radius:10px;padding:18px 20px;margin-bottom:18px;}
+.panel h2{font-family:"Noto Serif TC",serif;font-size:17px;font-weight:600;color:#0A1A33;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #C9A24A;}
+.panel h3{font-size:14px;font-weight:700;color:#143257;margin:14px 0 8px;}
+.row{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;margin-bottom:8px;}
+.row label{font-size:13px;color:#3A362E;line-height:1.4;}
+.row label small{display:block;color:#8C8576;font-size:11.5px;}
+input[type=number],input[type=text],select,textarea{width:100%;padding:7px 9px;border:1px solid #CBC5B6;border-radius:5px;font-family:"Archivo","Noto Sans TC",sans-serif;font-size:13px;background:#FDFCF8;color:#211F19;}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;resize:vertical;}
+input:focus,select:focus,textarea:focus{outline:2px solid #C9A24A;outline-offset:0;border-color:#C9A24A;}
+.hint{font-size:12px;color:#8C8576;line-height:1.6;margin:4px 0 8px;}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+button{font-family:"Noto Sans TC",sans-serif;font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:5px;border:1px solid #0A1A33;background:#0A1A33;color:#fff;cursor:pointer;}
+button.ghost{background:#fff;color:#143257;border-color:#CBC5B6;}
+button:hover{opacity:.92;}
+.req{background:#FBF7EC;border:1px solid #E3CE96;border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.9;white-space:pre-wrap;color:#211F19;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;}
+th,td{padding:7px 8px;border-bottom:1px solid #EFEBE2;text-align:right;font-variant-numeric:tabular-nums;}
+th{background:#F4F1E8;color:#143257;font-weight:700;font-size:12.5px;}
+th:first-child,td:first-child{text-align:left;}
+td.ok{color:#2F6B3F;font-weight:700;}
+td.ng{color:#9B3A2E;font-weight:700;}
+.chart{width:100%;height:auto;display:block;margin-top:6px;}
+.note{font-size:13px;line-height:1.85;color:#3A362E;}
+.note p{margin-bottom:8px;}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#F4F1E8;border-radius:5px;padding:8px 10px;margin:6px 0 10px;overflow-x:auto;white-space:pre;}
+.warn{background:#FCF1EF;border:1px solid #E7B9B1;color:#7A2E24;border-radius:8px;padding:10px 14px;font-size:12.5px;line-height:1.8;margin-top:10px;}
+.err{color:#9B3A2E;font-size:13px;margin-top:8px;}
+footer{max-width:1180px;margin:0 auto;padding:0 28px 40px;font-size:12px;color:#8C8576;line-height:1.8;}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:6px;}
+.big div{background:#F4F1E8;border-radius:8px;padding:10px 12px;}
+.big b{display:block;font-family:"Archivo",sans-serif;font-size:21px;color:#0A1A33;}
+.big span{font-size:12px;color:#5C5442;}
+.verdict{font-weight:700;}
+.verdict.ok{color:#2F6B3F;}.verdict.ng{color:#9B3A2E;}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand">
+      <div class="brand-icon">📐</div>
+      <div>
+        <div class="brand-text-sub">Ju Hong Structural</div>
+        <div class="brand-text-main">工程計算中心</div>
+      </div>
+    </a>
+    <a href="index.html#sec-materials" class="back-link">← 返回材料 &amp; 數值工具</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Materials · Concrete Acceptance</div>
+    <h1>混凝土試體強度合格判定</h1>
+    <p>貼上各組圓柱試體抗壓強度，逐組檢核「連續三組平均 ≥ f′c」與「單組不低於下限」兩項允收條件，並列出同組試體差異、平均強度與標準差，產生可直接複製的判定文字。</p>
+  </div>
+</section>
+
+<main>
+<div>
+  <div class="panel">
+    <h2>1. 設計強度</h2>
+    <div class="row"><label>單位</label>
+      <select id="unit"><option value="kgf">kgf/cm²</option><option value="mpa">MPa</option></select></div>
+    <div class="row"><label>規定強度 f′c</label><input type="number" id="fc" step="10" value="280"></div>
+    <div class="row"><label>試體尺寸<small>用於同組試體差異參考檢核</small></label>
+      <select id="size"><option value="150">φ150 × 300 mm</option><option value="100">φ100 × 200 mm</option></select></div>
+  </div>
+
+  <div class="panel">
+    <h2>2. 試驗結果</h2>
+    <p class="hint">每行一組（同一車次或同一取樣的試體），依取樣先後排列：<b>編號, 試體1, 試體2[, 試體3]</b>。一組的強度取同組試體平均。</p>
+    <textarea id="data" rows="10">A-01, 305, 296
+A-02, 289, 301
+A-03, 262, 270
+A-04, 318, 309
+A-05, 247, 255
+A-06, 284, 279
+A-07, 298, 312</textarea>
+  </div>
+
+  <div class="btns">
+    <button type="button" id="run">計算</button>
+    <button type="button" class="ghost" id="copy">複製設計需求文字</button>
+  </div>
+  <div class="err" id="err"></div>
+</div>
+
+<div>
+  <div class="panel">
+    <h2>設計需求</h2>
+    <div class="req" id="req">按「計算」產生結果。</div>
+  </div>
+  <div class="panel">
+    <h2>結果</h2>
+    <div class="big" id="big"></div>
+    <svg class="chart" id="chart" viewBox="0 0 640 300" role="img" aria-label="試驗強度與允收界線"></svg>
+  </div>
+  <div class="panel">
+    <h2>逐組判定</h2>
+    <div style="overflow-x:auto"><table id="tbl"></table></div>
+  </div>
+  <div class="panel note">
+    <h2>計算方法</h2>
+    <p>依 ACI 318-19 第 26.12.3.1 節（我國結構混凝土施工規範採相同原則），一組試驗強度為同一取樣試體的平均值，同時滿足下列兩項即為合格：</p>
+    <div class="formula">(a) 任意連續三組試驗強度的平均值 ≥ f′c
+(b) 每一組試驗強度 ≥ f′c − 35 kgf/cm²（f′c ≤ 350 kgf/cm²）
+                     ≥ 0.9·f′c        （f′c &gt; 350 kgf/cm²）
+    以 MPa 計時界線為 f′c − 3.5 MPa（f′c ≤ 35 MPa），否則 0.9·f′c</div>
+    <p><b>同組試體差異</b>（參考）：同一組試體的全距與平均值之比，超過 ASTM C39 現場條件的可接受全距時，代表取樣、養護或試驗可能有問題，宜追查原因。</p>
+    <div class="formula">φ150×300：2 個 8.0%，3 個 9.5%
+φ100×200：2 個 9.0%，3 個 10.6%</div>
+    <p><b>不合格時</b>：(b) 不合格時應評估結構安全，必要時鑽心取樣。依 ACI 318-19 26.12.6.1，三個鑽心試體平均 ≥ 0.85·f′c 且任一個 ≥ 0.75·f′c，可視為結構上足夠。</p>
+    <div class="warn">本工具僅供初步檢核與教學參考。合格判定的取樣頻率、組數與處置方式應依契約及施工規範規定；不合格處理與結構安全評估由簽證技師負責。</div>
+  </div>
+
+</div>
+</main>
+
+<footer>© 儒鴻結構土木技師事務所 · Ju Hong Structural · <a href="terms.html">使用條款</a> · <a href="privacy.html">隱私權政策</a></footer>
+
+<script>
+(function(){
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function fmt(x, d){ if(!isFinite(x)) return '–'; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function copyReq(){
+    var t = $('req').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ $('copy').textContent = '已複製'; setTimeout(function(){ $('copy').textContent = '複製設計需求文字'; }, 1500); });
+  }
+
+  var RANGE = { '150': { 2: 8.0, 3: 9.5 }, '100': { 2: 9.0, 3: 10.6 } };
+  function parse(txt){
+    var out = [], bad = [];
+    txt.split(/\n/).forEach(function(line, k){
+      var s = line.trim(); if (!s) return;
+      var p = s.split(/[,，\t]/).map(function(x){ return x.trim(); });
+      var vals = p.slice(1).filter(function(x){ return x !== ''; }).map(parseFloat);
+      if (vals.length < 1 || vals.some(function(v){ return !(v > 0); })) { bad.push(k + 1); return; }
+      out.push({ id: p[0], vals: vals });
+    });
+    return { rows: out, bad: bad };
+  }
+  function compute(fc, unit, size, rows){
+    if (!(fc > 0)) throw new Error('請輸入規定強度 f′c。');
+    if (!rows.length) throw new Error('請輸入至少一組試驗結果。');
+    var big = unit === 'mpa' ? 35 : 350, minus = unit === 'mpa' ? 3.5 : 35;
+    var lower = fc <= big ? fc - minus : 0.9 * fc;
+    var res = rows.map(function(r){
+      var n = r.vals.length, sum = r.vals.reduce(function(a, b){ return a + b; }, 0), avg = sum / n;
+      var rng = (Math.max.apply(null, r.vals) - Math.min.apply(null, r.vals)) / avg * 100;
+      var rl = RANGE[size][n] || null;
+      return { id: r.id, vals: r.vals, avg: avg, rng: n > 1 ? rng : null, rlim: rl, rngOk: rl === null || n < 2 ? null : rng <= rl, indOk: avg >= lower };
+    });
+    for (var k = 0; k < res.length; k++) {
+      if (k >= 2) { var m = (res[k].avg + res[k-1].avg + res[k-2].avg) / 3; res[k].mov = m; res[k].movOk = m >= fc; }
+      else { res[k].mov = null; res[k].movOk = null; }
+    }
+    var avgs = res.map(function(r){ return r.avg; }), n = avgs.length;
+    var mean = avgs.reduce(function(a, b){ return a + b; }, 0) / n, sd = null;
+    if (n >= 2) sd = Math.sqrt(avgs.reduce(function(a, b){ return a + (b - mean) * (b - mean); }, 0) / (n - 1));
+    var failA = res.filter(function(r){ return r.movOk === false; }), failB = res.filter(function(r){ return !r.indOk; });
+    return { lower: lower, res: res, mean: mean, sd: sd, n: n, failA: failA, failB: failB,
+             aApplicable: n >= 3, pass: failA.length === 0 && failB.length === 0 };
+  }
+  window.ConcreteAcceptance = { compute: compute, parse: parse };
+
+  var UNIT_LABEL = { kgf: 'kgf/cm²', mpa: 'MPa' };
+  $('unit').addEventListener('change', function(){
+    var fc = num('fc');
+    if (this.value === 'mpa' && fc > 100) $('fc').value = fmt(fc * 0.0980665, 1);
+    if (this.value === 'kgf' && fc < 100) $('fc').value = fmt(fc / 0.0980665, 0);
+  });
+  function chart(fc, R, u){
+    var W = 640, H = 300, L = 56, Rm = 16, T = 20, B = 44;
+    var vals = [fc, R.lower]; R.res.forEach(function(r){ vals.push(r.avg); r.vals.forEach(function(v){ vals.push(v); }); });
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.15 || hi * 0.1;
+    lo -= pad; hi += pad;
+    var n = R.res.length, x = function(k){ return L + (n === 1 ? (W - L - Rm) / 2 : k * (W - L - Rm) / (n - 1)); };
+    var y = function(v){ return T + (hi - v) / (hi - lo) * (H - T - B); };
+    var s = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#FDFCF8"/>';
+    for (var g = 0; g <= 4; g++) { var v = lo + (hi - lo) * g / 4; s += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#EFEBE2"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" font-size="11" text-anchor="end" fill="#8C8576">' + fmt(v, u === 'mpa' ? 1 : 0) + '</text>'; }
+    s += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(fc) + '" y2="' + y(fc) + '" stroke="#143257" stroke-width="1.6"/><text x="' + (W - Rm) + '" y="' + (y(fc) - 5) + '" font-size="11.5" text-anchor="end" fill="#143257">f′c</text>';
+    s += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(R.lower) + '" y2="' + y(R.lower) + '" stroke="#9B3A2E" stroke-width="1.4" stroke-dasharray="6 4"/><text x="' + (W - Rm) + '" y="' + (y(R.lower) + 14) + '" font-size="11.5" text-anchor="end" fill="#9B3A2E">單組下限</text>';
+    var mv = R.res.map(function(r, k){ return r.mov === null ? null : x(k) + ',' + y(r.mov); }).filter(Boolean);
+    if (mv.length > 1) s += '<polyline points="' + mv.join(' ') + '" fill="none" stroke="#C9A24A" stroke-width="2.2"/>';
+    R.res.forEach(function(r, k){
+      r.vals.forEach(function(v){ s += '<circle cx="' + x(k) + '" cy="' + y(v) + '" r="2.5" fill="#8C8576"/>'; });
+      s += '<circle cx="' + x(k) + '" cy="' + y(r.avg) + '" r="5" fill="' + (r.indOk ? '#2F6B3F' : '#9B3A2E') + '"/>';
+      if (r.mov !== null) s += '<rect x="' + (x(k) - 4) + '" y="' + (y(r.mov) - 4) + '" width="8" height="8" fill="' + (r.movOk ? '#C9A24A' : '#9B3A2E') + '"/>';
+      if (n <= 24) s += '<text x="' + x(k) + '" y="' + (H - B + 16) + '" font-size="10.5" text-anchor="middle" fill="#5C5442">' + esc(String(r.id).slice(0, 8)) + '</text>';
+    });
+    s += '<text x="' + L + '" y="' + (H - 8) + '" font-size="11" fill="#5C5442">● 單組強度　■ 連續三組平均（金色線）　灰點為個別試體</text>';
+    return s;
+  }
+  function run(){
+    $('err').textContent = '';
+    var u = $('unit').value, fc = num('fc'), size = $('size').value, P = parse($('data').value), R;
+    try { R = compute(fc, u, size, P.rows); } catch (e) { $('err').textContent = e.message; return; }
+    if (P.bad.length) $('err').textContent = '第 ' + P.bad.join('、') + ' 行格式不正確，已略過。';
+    var U = UNIT_LABEL[u], d = u === 'mpa' ? 1 : 0;
+    var L = [];
+    L.push('f′c = ' + fmt(fc, d) + ' ' + U + '，共 ' + R.n + ' 組試驗。');
+    L.push('單組下限 ' + fmt(R.lower, d) + ' ' + U + '；全部平均 ' + fmt(R.mean, d + 1) + ' ' + U + (R.sd !== null ? '，標準差 ' + fmt(R.sd, d + 1) + ' ' + U : '') + '。');
+    if (!R.aApplicable) L.push('(a) 連續三組平均：不足三組，尚無法判定。');
+    else L.push('(a) 連續三組平均 ≥ f′c：' + (R.failA.length ? '不合格，' + R.failA.map(function(r){ return r.id + '（' + fmt(r.mov, d + 1) + '）'; }).join('、') + '結尾的三組平均不足。' : '合格。'));
+    L.push('(b) 單組 ≥ ' + fmt(R.lower, d) + '：' + (R.failB.length ? '不合格，' + R.failB.map(function(r){ return r.id + '（' + fmt(r.avg, d + 1) + '）'; }).join('、') + '。' : '合格。'));
+    var rngBad = R.res.filter(function(r){ return r.rngOk === false; });
+    if (rngBad.length) L.push('同組試體差異偏大（參考）：' + rngBad.map(function(r){ return r.id + ' ' + fmt(r.rng, 1) + '%'; }).join('、') + '，宜追查取樣與養護。');
+    var verdict = !R.aApplicable && R.failB.length === 0 ? '目前各組均達單組下限，待累積三組後判定 (a)。' : R.pass ? '判定：合格。' : '判定：不合格，' + (R.failB.length ? '應評估結構安全，必要時鑽心取樣（3 個平均 ≥ ' + fmt(0.85 * fc, d) + '，任一 ≥ ' + fmt(0.75 * fc, d) + ' ' + U + '）。' : '應檢討配比與品管，提高後續混凝土強度。');
+    L.push(verdict);
+    $('req').textContent = L.join('\n');
+    var vtxt = !R.aApplicable && R.failB.length === 0 ? '待判定' : R.pass ? '合格' : '不合格';
+    $('big').innerHTML = '<div><b class="verdict ' + (R.pass ? 'ok' : 'ng') + '">' + vtxt + '</b><span>綜合判定</span></div>' +
+      '<div><b>' + fmt(R.mean, d + 1) + '</b><span>平均強度 (' + U + ')</span></div>' +
+      '<div><b>' + (R.sd === null ? '–' : fmt(R.sd, d + 1)) + '</b><span>標準差 (' + U + ')</span></div>' +
+      '<div><b>' + fmt(R.lower, d) + '</b><span>單組下限 (' + U + ')</span></div>';
+    $('chart').innerHTML = chart(fc, R, u);
+    var cls = function(b){ return b === null ? '' : b ? 'ok' : 'ng'; }, txt = function(b){ return b === null ? '–' : b ? 'OK' : 'NG'; };
+    $('tbl').innerHTML = '<tr><th>編號</th><th>個別試體</th><th>單組強度</th><th>(b)</th><th>連續三組平均</th><th>(a)</th><th>同組差異</th></tr>' +
+      R.res.map(function(r){
+        return '<tr><td>' + esc(r.id) + '</td><td>' + esc(r.vals.map(function(v){ return fmt(v, d); }).join(' / ')) + '</td><td>' + fmt(r.avg, d + 1) +
+          '</td><td class="' + cls(r.indOk) + '">' + txt(r.indOk) + '</td><td>' + (r.mov === null ? '–' : fmt(r.mov, d + 1)) +
+          '</td><td class="' + cls(r.movOk) + '">' + txt(r.movOk) + '</td><td class="' + cls(r.rngOk) + '">' + (r.rng === null ? '–' : fmt(r.rng, 1) + '%') + '</td></tr>';
+      }).join('');
+  }
+  $('run').addEventListener('click', run);
+  $('copy').addEventListener('click', copyReq);
+  run();
+})();
+</script>
+</body>
+</html>
