@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>埋設撓性管變形量檢核 · 工程計算中心 · Ju Hong Structural</title>
+<meta name="description" content="以修正 Iowa 公式（AWWA M11）計算鋼管、延性鑄鐵管、PVC 管在覆土與 AASHTO 輪重下的水平變形率，並依回填土類與夯實度帶入土壤反力模數 E′。">
+<link rel="canonical" href="https://juhongstructural.com/buried-pipe-deflection.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-23YS9T7EEK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-23YS9T7EEK');
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="埋設撓性管變形量檢核 · 工程計算中心">
+<meta property="og:description" content="修正 Iowa 公式計算埋設撓性管覆土與輪重下的變形率，自動帶入 Howard E′ 建議值。">
+<meta property="og:url" content="https://juhongstructural.com/buried-pipe-deflection.html">
+<meta property="og:image" content="https://juhongstructural.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{min-height:100%;background:#F8F6F0;color:#211F19;font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+header{border-bottom:1px solid #E4DFD1;background:#fff;}
+.nav{max-width:1180px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.brand-icon{font-size:22px;}
+.brand-text-sub{font-family:"Archivo",sans-serif;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#9A7B2A;}
+.brand-text-main{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:600;color:#0A1A33;}
+.back-link{font-size:13px;font-weight:500;color:#143257;text-decoration:none;}
+.back-link:hover{text-decoration:underline;}
+.hero{background:linear-gradient(135deg,#0A1A33,#143257);padding:40px 28px 34px;border-bottom:2px solid #C9A24A;}
+.hero-inner{max-width:1180px;margin:0 auto;}
+.hero-eyebrow{font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#D9B96E;margin-bottom:10px;}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:30px;line-height:1.3;font-weight:600;color:#fff;margin-bottom:10px;}
+.hero p{font-size:14.5px;line-height:1.9;color:#C9C4B4;max-width:80ch;}
+main{max-width:1180px;margin:0 auto;padding:32px 28px 80px;display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start;}
+main>div{min-width:0;}
+@media(max-width:960px){main{grid-template-columns:1fr;padding:24px 16px 60px;}}
+@media(max-width:480px){.row{grid-template-columns:1fr 110px;}.panel{padding:16px 14px;}}
+.panel{background:#fff;border:1px solid #E4DFD1;border-radius:10px;padding:18px 20px;margin-bottom:18px;}
+.panel h2{font-family:"Noto Serif TC",serif;font-size:17px;font-weight:600;color:#0A1A33;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #C9A24A;}
+.panel h3{font-size:14px;font-weight:700;color:#143257;margin:14px 0 8px;}
+.row{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;margin-bottom:8px;}
+.row label{font-size:13px;color:#3A362E;line-height:1.4;}
+.row label small{display:block;color:#8C8576;font-size:11.5px;}
+input[type=number],input[type=text],select,textarea{width:100%;padding:7px 9px;border:1px solid #CBC5B6;border-radius:5px;font-family:"Archivo","Noto Sans TC",sans-serif;font-size:13px;background:#FDFCF8;color:#211F19;}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;resize:vertical;}
+input:focus,select:focus,textarea:focus{outline:2px solid #C9A24A;outline-offset:0;border-color:#C9A24A;}
+.hint{font-size:12px;color:#8C8576;line-height:1.6;margin:4px 0 8px;}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+button{font-family:"Noto Sans TC",sans-serif;font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:5px;border:1px solid #0A1A33;background:#0A1A33;color:#fff;cursor:pointer;}
+button.ghost{background:#fff;color:#143257;border-color:#CBC5B6;}
+button:hover{opacity:.92;}
+.req{background:#FBF7EC;border:1px solid #E3CE96;border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.9;white-space:pre-wrap;color:#211F19;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;}
+th,td{padding:7px 8px;border-bottom:1px solid #EFEBE2;text-align:right;font-variant-numeric:tabular-nums;}
+th{background:#F4F1E8;color:#143257;font-weight:700;font-size:12.5px;}
+th:first-child,td:first-child{text-align:left;}
+td.ok{color:#2F6B3F;font-weight:700;}
+td.ng{color:#9B3A2E;font-weight:700;}
+.chart{width:100%;height:auto;display:block;margin-top:6px;}
+.note{font-size:13px;line-height:1.85;color:#3A362E;}
+.note p{margin-bottom:8px;}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#F4F1E8;border-radius:5px;padding:8px 10px;margin:6px 0 10px;overflow-x:auto;white-space:pre;}
+.warn{background:#FCF1EF;border:1px solid #E7B9B1;color:#7A2E24;border-radius:8px;padding:10px 14px;font-size:12.5px;line-height:1.8;margin-top:10px;}
+.err{color:#9B3A2E;font-size:13px;margin-top:8px;}
+footer{max-width:1180px;margin:0 auto;padding:0 28px 40px;font-size:12px;color:#8C8576;line-height:1.8;}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:6px;}
+.big div{background:#F4F1E8;border-radius:8px;padding:10px 12px;}
+.big b{display:block;font-family:"Archivo",sans-serif;font-size:21px;color:#0A1A33;}
+.big span{font-size:12px;color:#5C5442;}
+.verdict{font-weight:700;}
+.verdict.ok{color:#2F6B3F;}.verdict.ng{color:#9B3A2E;}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand">
+      <div class="brand-icon">📐</div>
+      <div>
+        <div class="brand-text-sub">Ju Hong Structural</div>
+        <div class="brand-text-main">工程計算中心</div>
+      </div>
+    </a>
+    <a href="index.html#sec-hydraulics" class="back-link">← 返回水利計算工具</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Hydraulics · Buried Flexible Pipe</div>
+    <h1>埋設撓性管變形量檢核</h1>
+    <p>輸入管材、外徑、壁厚與埋設條件，以修正 Iowa 公式計算撓性管在覆土與車輛輪重下的水平變形率，並與容許值比較；回填土類與夯實度會自動帶入土壤反力模數 E′。</p>
+  </div>
+</section>
+
+<main>
+<div>
+  <div class="panel">
+    <h2>1. 管材</h2>
+    <div class="row"><label>管材</label>
+      <select id="mat">
+        <option value="steel">鋼管（E = 207 GPa）</option>
+        <option value="dip">延性鑄鐵管（E = 166 GPa）</option>
+        <option value="pvc">PVC 管（E = 2.76 GPa）</option>
+        <option value="c">自行輸入</option>
+      </select></div>
+    <div class="row"><label>彈性模數 E (GPa)<small>塑膠管應採長期模數</small></label><input type="number" id="E" step="0.01" value="207"></div>
+    <div class="row"><label>管外徑 Do (mm)</label><input type="number" id="od" step="1" value="1016"></div>
+    <div class="row"><label>管壁厚 t (mm)<small>不計內襯與外塗層勁度（保守）</small></label><input type="number" id="t" step="0.1" value="9.5"></div>
+    <div class="row"><label>容許變形率 (%)</label>
+      <select id="lim">
+        <option value="2">2%（水泥砂漿內襯＋水泥砂漿外塗鋼管）</option>
+        <option value="3" selected>3%（水泥砂漿內襯＋可撓外塗層鋼管、延性鑄鐵管）</option>
+        <option value="5">5%（可撓內襯與外塗層鋼管、PVC 管）</option>
+        <option value="c">自行輸入</option>
+      </select></div>
+    <div class="row" id="limcRow" style="display:none"><label>容許變形率 (%)</label><input type="number" id="limc" step="0.5" value="4"></div>
+  </div>
+
+  <div class="panel">
+    <h2>2. 埋設條件</h2>
+    <div class="row"><label>覆土深度 H (m)<small>管頂至地表</small></label><input type="number" id="H" step="0.1" value="1.5"></div>
+    <div class="row"><label>回填土單位重 γs (kN/m³)</label><input type="number" id="gs" step="0.1" value="18.8"></div>
+    <div class="row"><label>管側回填土類</label>
+      <select id="soil">
+        <option value="f1">細粒土（LL &lt; 50，粗粒 &lt; 25%）</option>
+        <option value="f2" selected>細粒土含粗粒 &gt; 25%；或粗粒土含細粒 &gt; 12%</option>
+        <option value="c1">粗粒土，細粒 &lt; 12%</option>
+        <option value="cr">碎石</option>
+        <option value="hi">細粒土 LL &gt; 50（高塑性）</option>
+      </select></div>
+    <div class="row"><label>夯實程度</label>
+      <select id="comp">
+        <option value="0">傾倒未夯實</option>
+        <option value="1">輕度（&lt; 85% 標準 Proctor）</option>
+        <option value="2" selected>中度（85～95% 標準 Proctor）</option>
+        <option value="3">高度（&gt; 95% 標準 Proctor）</option>
+      </select></div>
+    <div class="row"><label>土壤反力模數 E′ (kPa)<small>依上兩項自動帶入，可改</small></label><input type="number" id="Ep" step="10" value="6895"></div>
+    <div class="row"><label>基床常數 K<small>0.083（120° 以上管床）～0.110（直接置於平底）</small></label><input type="number" id="K" step="0.001" value="0.1"></div>
+    <div class="row"><label>變形落後係數 DL<small>1.0～1.5，只乘覆土載重</small></label><input type="number" id="DL" step="0.05" value="1.0"></div>
+  </div>
+
+  <div class="panel">
+    <h2>3. 活載重</h2>
+    <div class="row"><label>活載重</label>
+      <select id="live"><option value="hs20" selected>AASHTO 單軸輪重（HS-20／HL-93）</option><option value="custom">自行輸入壓力</option><option value="none">不計</option></select></div>
+    <div class="row" id="pwRow"><label>單輪重 (kN)<small>HS-20 為 71.2 kN（16 kip）</small></label><input type="number" id="pw" step="0.1" value="71.2"></div>
+    <div class="row" id="lldfRow"><label>活載重分布係數 LLDF<small>粒狀回填 1.15，其他 1.0</small></label><input type="number" id="lldf" step="0.05" value="1.15"></div>
+    <div class="row" id="wlRow" style="display:none"><label>管頂活載重壓力 wL (kPa)</label><input type="number" id="wl" step="0.5" value="10"></div>
+  </div>
+
+  <div class="btns">
+    <button type="button" id="run">計算</button>
+    <button type="button" class="ghost" id="copy">複製設計需求文字</button>
+  </div>
+  <div class="err" id="err"></div>
+</div>
+
+<div>
+  <div class="panel">
+    <h2>設計需求</h2>
+    <div class="req" id="req">按「計算」產生結果。</div>
+  </div>
+  <div class="panel">
+    <h2>結果</h2>
+    <div class="big" id="big"></div>
+    <svg class="chart" id="chart" viewBox="0 0 560 300" role="img" aria-label="埋設管斷面示意"></svg>
+  </div>
+  <div class="panel">
+    <h2>計算明細</h2>
+    <div style="overflow-x:auto"><table id="tbl"></table></div>
+  </div>
+  <div class="panel note">
+    <h2>計算方法</h2>
+    <p>依 Spangler 的修正 Iowa 公式（AWWA M11 鋼管、M23 PVC 管所採用），計算撓性管受覆土與活載重後的水平直徑變形。</p>
+    <div class="formula">Δx = K·(DL·Wc + WL)·r³ ／ (E·I + 0.061·E′·r³)
+r = (Do − t)／2，I = t³／12（每單位管長）
+Wc = γs·H·Do（稜柱覆土載重，每單位管長）
+WL = wL·Do</div>
+    <p><b>活載重</b>：依 AASHTO LRFD 3.6.1.2.6 將單輪重透過覆土擴散，輪胎接地面 0.51 m × 0.25 m，多車道係數 1.2，衝擊係數依 3.6.2.2 隨覆土遞減。</p>
+    <div class="formula">IM = 0.33·(1 − 0.125·H[ft]) ≥ 0
+wL = 1.2·P·(1 + IM) ／ [(0.51 + LLDF·H)(0.25 + LLDF·H)]</div>
+    <p><b>土壤反力模數 E′</b>：取 Howard（1977）建議值（AWWA M11 表列），單位由 psi 換算。</p>
+    <div style="overflow-x:auto"><table>
+      <tr><th>回填土類（psi）</th><th>未夯實</th><th>輕度</th><th>中度</th><th>高度</th></tr>
+      <tr><td>細粒土 LL &gt; 50</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>細粒土 LL &lt; 50，粗粒 &lt; 25%</td><td>50</td><td>200</td><td>400</td><td>1000</td></tr>
+      <tr><td>細粒含粗粒 &gt; 25%；粗粒含細粒 &gt; 12%</td><td>100</td><td>400</td><td>1000</td><td>2000</td></tr>
+      <tr><td>粗粒土，細粒 &lt; 12%</td><td>200</td><td>1000</td><td>2000</td><td>3000</td></tr>
+      <tr><td>碎石</td><td>1000</td><td>3000</td><td>3000</td><td>3000</td></tr>
+    </table></div>
+    <p>本工具只檢核變形量；挫屈、管壁應力、內壓作用與搬運勁度須另行檢核。覆土小於 0.6 m 時活載重擴散公式不適用。</p>
+    <div class="warn">本工具僅供初步檢核與教學參考。E′ 與 K 對結果影響很大，應依實際回填材料、夯實規定與管床型式選用；容許變形率依契約、管材規範與製造商資料為準。設計責任由簽證技師負責。</div>
+  </div>
+
+</div>
+</main>
+
+<footer>© 儒鴻結構土木技師事務所 · Ju Hong Structural · <a href="terms.html">使用條款</a> · <a href="privacy.html">隱私權政策</a></footer>
+
+<script>
+(function(){
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function fmt(x, d){ if(!isFinite(x)) return '–'; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function copyReq(){
+    var t = $('req').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ $('copy').textContent = '已複製'; setTimeout(function(){ $('copy').textContent = '複製設計需求文字'; }, 1500); });
+  }
+
+  var EP_PSI = { hi: [0,0,0,0], f1: [50,200,400,1000], f2: [100,400,1000,2000], c1: [200,1000,2000,3000], cr: [1000,3000,3000,3000] };
+  var PSI = 6.894757; // kPa
+  var MAT_E = { steel: 207, dip: 166, pvc: 2.76 };
+  function liveLoad(H, P, lldf){
+    var Hft = H / 0.3048, IM = Math.max(0, 0.33 * (1 - 0.125 * Hft));
+    return { IM: IM, w: 1.2 * P * (1 + IM) / ((0.51 + lldf * H) * (0.25 + lldf * H)) };
+  }
+  function compute(i){
+    if (!(i.od > 0 && i.t > 0 && i.t < i.od / 2)) throw new Error('請確認管外徑與壁厚。');
+    if (!(i.E > 0)) throw new Error('彈性模數須大於 0。');
+    if (!(i.H >= 0) || !(i.gs > 0)) throw new Error('請確認覆土深度與土壤單位重。');
+    if (!(i.Ep >= 0) || !(i.K > 0) || !(i.DL > 0)) throw new Error('請確認 E′、K 與 DL。');
+    var Do = i.od / 1000, t = i.t / 1000, r = (Do - t) / 2;
+    var EI = i.E * 1e6 * Math.pow(t, 3) / 12;        // kN·m²/m
+    var wc = i.gs * i.H, wl = 0, IM = null;
+    if (i.live === 'hs20') { var L = liveLoad(i.H, i.pw, i.lldf); wl = L.w; IM = L.IM; }
+    else if (i.live === 'custom') wl = i.wl;
+    var Wc = wc * Do, WL = wl * Do;                  // kN/m
+    var r3 = Math.pow(r, 3);
+    var den = EI + 0.061 * i.Ep * r3;
+    var dx = i.K * (i.DL * Wc + WL) * r3 / den;     // m
+    var ratio = dx / (2 * r) * 100;
+    return { Do: Do, t: t, r: r, EI: EI, PS: 6.7 * EI / r3, wc: wc, wl: wl, IM: IM, Wc: Wc, WL: WL,
+             stiff: EI / r3, soil: 0.061 * i.Ep, dx: dx, ratio: ratio, ok: ratio <= i.lim };
+  }
+  window.BuriedPipe = { compute: compute, liveLoad: liveLoad };
+
+  function setEp(){ var a = EP_PSI[$('soil').value]; $('Ep').value = Math.round(a[parseInt($('comp').value, 10)] * PSI); }
+  function sync(){
+    var lv = $('live').value;
+    $('pwRow').style.display = lv === 'hs20' ? '' : 'none';
+    $('lldfRow').style.display = lv === 'hs20' ? '' : 'none';
+    $('wlRow').style.display = lv === 'custom' ? '' : 'none';
+    $('limcRow').style.display = $('lim').value === 'c' ? '' : 'none';
+  }
+  $('mat').addEventListener('change', function(){ if (MAT_E[this.value]) $('E').value = MAT_E[this.value]; });
+  $('soil').addEventListener('change', setEp);
+  $('comp').addEventListener('change', setEp);
+  ['live','lim'].forEach(function(id){ $(id).addEventListener('change', sync); });
+
+  function read(){
+    return { E: num('E'), od: num('od'), t: num('t'), H: num('H'), gs: num('gs'), Ep: num('Ep'), K: num('K'), DL: num('DL'),
+             live: $('live').value, pw: num('pw'), lldf: num('lldf'), wl: num('wl'),
+             lim: $('lim').value === 'c' ? num('limc') : parseFloat($('lim').value) };
+  }
+  function drawing(i, r){
+    var s = '<rect x="0" y="0" width="560" height="300" fill="#FDFCF8"/>';
+    s += '<rect x="20" y="40" width="520" height="250" fill="#EFE7D4"/>';
+    s += '<line x1="20" y1="40" x2="540" y2="40" stroke="#5C5442" stroke-width="2"/>';
+    var R = 70, cx = 280, cy = 40 + 80 + R;
+    s += '<line x1="' + (cx + R + 20) + '" y1="40" x2="' + (cx + R + 20) + '" y2="' + (cy - R) + '" stroke="#143257" stroke-width="1.2"/>';
+    s += '<text x="' + (cx + R + 28) + '" y="' + (40 + (cy - R - 40) / 2 + 5) + '" font-size="13" fill="#143257">H = ' + fmt(i.H, 2) + ' m</text>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#143257" stroke-width="6"/>';
+    var ex = Math.min(0.25, r.ratio / 100 * 6);   // exaggerated
+    s += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + (R * (1 + ex)) + '" ry="' + (R * (1 - ex)) + '" fill="none" stroke="#9B3A2E" stroke-width="2" stroke-dasharray="6 4"/>';
+    s += '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="13" fill="#3A362E">Δx = ' + fmt(r.dx * 1000, 1) + ' mm</text>';
+    s += '<text x="30" y="28" font-size="13" fill="#143257" font-weight="700">斷面示意（紅色虛線為放大後的變形形狀）</text>';
+    s += '<text x="30" y="282" font-size="12" fill="#5C5442">覆土 wc = ' + fmt(r.wc, 1) + ' kPa，活載重 wL = ' + fmt(r.wl, 1) + ' kPa</text>';
+    return s;
+  }
+  function run(){
+    $('err').textContent = '';
+    var i = read(), r;
+    if (!(i.lim > 0)) { $('err').textContent = '請輸入容許變形率。'; return; }
+    try { r = compute(i); } catch (e) { $('err').textContent = e.message; return; }
+    var L = [];
+    L.push('外徑 ' + fmt(i.od, 0) + ' mm、壁厚 ' + fmt(i.t, 1) + ' mm 撓性管，覆土 ' + fmt(i.H, 2) + ' m：');
+    L.push('覆土壓力 ' + fmt(r.wc, 1) + ' kPa' + (i.live === 'none' ? '，不計活載重' : '，活載重壓力 ' + fmt(r.wl, 1) + ' kPa') + '。');
+    L.push('預估水平變形 Δx = ' + fmt(r.dx * 1000, 1) + ' mm，變形率 ' + fmt(r.ratio, 2) + '%，' + (r.ok ? '符合' : '超過') + '容許值 ' + fmt(i.lim, 1) + '%。');
+    if (r.ok) L.push('管側回填 E′ 需達 ' + fmt(i.Ep, 0) + ' kPa 以上（依所選土類與夯實度），基床常數 K = ' + fmt(i.K, 3) + '。');
+    else {
+      var need = (i.K * (i.DL * r.Wc + r.WL) * Math.pow(r.r, 3) / (i.lim / 100 * 2 * r.r) - r.EI) / (0.061 * Math.pow(r.r, 3));
+      L.push('若要符合容許值，在管材不變下 E′ 約需 ≥ ' + fmt(Math.max(0, need), 0) + ' kPa，或改用較厚管壁。');
+    }
+    if (i.live === 'hs20' && i.H < 0.6) L.push('注意：覆土小於 0.6 m，活載重擴散公式不適用，應另以版式分析或加設保護板。');
+    if (i.Ep === 0) L.push('注意：E′ = 0，管側土壤不提供束制，應改善回填材料。');
+    $('req').textContent = L.join('\n');
+    $('big').innerHTML = '<div><b>' + fmt(r.dx * 1000, 1) + '</b><span>水平變形 Δx (mm)</span></div>' +
+      '<div><b class="verdict ' + (r.ok ? 'ok' : 'ng') + '">' + fmt(r.ratio, 2) + '%</b><span>變形率（容許 ' + fmt(i.lim, 1) + '%）</span></div>' +
+      '<div><b>' + fmt(r.PS, 0) + '</b><span>管勁度 PS (kPa)</span></div>';
+    $('chart').innerHTML = drawing(i, r);
+    var rows = [
+      ['平均半徑 r', fmt(r.r * 1000, 1), 'mm', ''],
+      ['管壁 E·I（每 m 管長）', fmt(r.EI, 3), 'kN·m²/m', ''],
+      ['管勁度項 E·I／r³', fmt(r.stiff, 1), 'kPa', ''],
+      ['土壤勁度項 0.061·E′', fmt(r.soil, 1), 'kPa', ''],
+      ['覆土壓力 wc = γs·H', fmt(r.wc, 2), 'kPa', ''],
+      ['活載重衝擊係數 IM', r.IM === null ? '–' : fmt(r.IM, 3), '', ''],
+      ['活載重壓力 wL', fmt(r.wl, 2), 'kPa', ''],
+      ['覆土載重 Wc', fmt(r.Wc, 2), 'kN/m', ''],
+      ['活載重 WL', fmt(r.WL, 2), 'kN/m', ''],
+      ['水平變形 Δx', fmt(r.dx * 1000, 2), 'mm', ''],
+      ['變形率 Δx／(2r)', fmt(r.ratio, 3), '%', r.ok ? 'OK' : 'NG']
+    ];
+    $('tbl').innerHTML = '<tr><th>項目</th><th>數值</th><th>單位</th><th>判定</th></tr>' + rows.map(function(x){
+      return '<tr><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td><td>' + esc(x[2]) + '</td><td class="' + (x[3] === 'OK' ? 'ok' : x[3] === 'NG' ? 'ng' : '') + '">' + esc(x[3]) + '</td></tr>';
+    }).join('');
+  }
+  $('run').addEventListener('click', run);
+  $('copy').addEventListener('click', copyReq);
+  sync(); run();
+})();
+</script>
+</body>
+</html>
