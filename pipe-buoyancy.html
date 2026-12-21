@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>埋設管線抗浮檢核 · 工程計算中心 · Ju Hong Structural</title>
+<meta name="description" content="輸入管材、管徑壁厚、覆土深與地下水位，計算埋設管線每公尺浮力與管重、管內水重、管頂土重，檢核抗浮安全係數並反算所需最小覆土。">
+<link rel="canonical" href="https://juhongstructural.com/pipe-buoyancy.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-23YS9T7EEK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-23YS9T7EEK');
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="埋設管線抗浮檢核 · 工程計算中心">
+<meta property="og:description" content="管線浮力、抗浮重量與安全係數，含地下水位達地表情況與所需最小覆土。">
+<meta property="og:url" content="https://juhongstructural.com/pipe-buoyancy.html">
+<meta property="og:image" content="https://juhongstructural.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{min-height:100%;background:#F8F6F0;color:#211F19;font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+header{border-bottom:1px solid #E4DFD1;background:#fff;}
+.nav{max-width:1180px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.brand-icon{font-size:22px;}
+.brand-text-sub{font-family:"Archivo",sans-serif;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#9A7B2A;}
+.brand-text-main{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:600;color:#0A1A33;}
+.back-link{font-size:13px;font-weight:500;color:#143257;text-decoration:none;}
+.back-link:hover{text-decoration:underline;}
+.hero{background:linear-gradient(135deg,#0A1A33,#143257);padding:40px 28px 34px;border-bottom:2px solid #C9A24A;}
+.hero-inner{max-width:1180px;margin:0 auto;}
+.hero-eyebrow{font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#D9B96E;margin-bottom:10px;}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:30px;line-height:1.3;font-weight:600;color:#fff;margin-bottom:10px;}
+.hero p{font-size:14.5px;line-height:1.9;color:#C9C4B4;max-width:80ch;}
+main{max-width:1180px;margin:0 auto;padding:32px 28px 80px;display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start;}
+main>div{min-width:0;}
+@media(max-width:960px){main{grid-template-columns:1fr;padding:24px 16px 60px;}}
+@media(max-width:480px){.row{grid-template-columns:1fr 110px;}.panel{padding:16px 14px;}}
+.panel{background:#fff;border:1px solid #E4DFD1;border-radius:10px;padding:18px 20px;margin-bottom:18px;}
+.panel h2{font-family:"Noto Serif TC",serif;font-size:17px;font-weight:600;color:#0A1A33;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #C9A24A;}
+.panel h3{font-size:14px;font-weight:700;color:#143257;margin:14px 0 8px;}
+.row{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;margin-bottom:8px;}
+.row label{font-size:13px;color:#3A362E;line-height:1.4;}
+.row label small{display:block;color:#8C8576;font-size:11.5px;}
+input[type=number],input[type=text],select,textarea{width:100%;padding:7px 9px;border:1px solid #CBC5B6;border-radius:5px;font-family:"Archivo","Noto Sans TC",sans-serif;font-size:13px;background:#FDFCF8;color:#211F19;}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;resize:vertical;}
+input:focus,select:focus,textarea:focus{outline:2px solid #C9A24A;outline-offset:0;border-color:#C9A24A;}
+.hint{font-size:12px;color:#8C8576;line-height:1.6;margin:4px 0 8px;}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+button{font-family:"Noto Sans TC",sans-serif;font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:5px;border:1px solid #0A1A33;background:#0A1A33;color:#fff;cursor:pointer;}
+button.ghost{background:#fff;color:#143257;border-color:#CBC5B6;}
+button:hover{opacity:.92;}
+.req{background:#FBF7EC;border:1px solid #E3CE96;border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.9;white-space:pre-wrap;color:#211F19;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;}
+th,td{padding:7px 8px;border-bottom:1px solid #EFEBE2;text-align:right;font-variant-numeric:tabular-nums;}
+th{background:#F4F1E8;color:#143257;font-weight:700;font-size:12.5px;}
+th:first-child,td:first-child{text-align:left;}
+td.ok{color:#2F6B3F;font-weight:700;}
+td.ng{color:#9B3A2E;font-weight:700;}
+.chart{width:100%;height:auto;display:block;margin-top:6px;}
+.note{font-size:13px;line-height:1.85;color:#3A362E;}
+.note p{margin-bottom:8px;}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#F4F1E8;border-radius:5px;padding:8px 10px;margin:6px 0 10px;overflow-x:auto;white-space:pre;}
+.warn{background:#FCF1EF;border:1px solid #E7B9B1;color:#7A2E24;border-radius:8px;padding:10px 14px;font-size:12.5px;line-height:1.8;margin-top:10px;}
+.err{color:#9B3A2E;font-size:13px;margin-top:8px;}
+footer{max-width:1180px;margin:0 auto;padding:0 28px 40px;font-size:12px;color:#8C8576;line-height:1.8;}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:6px;}
+.big div{background:#F4F1E8;border-radius:8px;padding:10px 12px;}
+.big b{display:block;font-family:"Archivo",sans-serif;font-size:21px;color:#0A1A33;}
+.big span{font-size:12px;color:#5C5442;}
+.verdict{font-weight:700;}
+.verdict.ok{color:#2F6B3F;}.verdict.ng{color:#9B3A2E;}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand">
+      <div class="brand-icon">📐</div>
+      <div>
+        <div class="brand-text-sub">Ju Hong Structural</div>
+        <div class="brand-text-main">工程計算中心</div>
+      </div>
+    </a>
+    <a href="index.html#sec-hydraulics" class="back-link">← 返回水利計算</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Hydraulics · Pipe Flotation</div>
+    <h1>埋設管線抗浮檢核</h1>
+    <p>輸入管材、管徑壁厚、覆土深與地下水位，計算埋設管線每公尺的浮力與抗浮重量（管重、管內水重、管頂土重），檢核現況水位與水位達地表時的安全係數，並反算所需最小覆土與不足的配重。</p>
+  </div>
+</section>
+
+<main>
+<div>
+  <div class="panel">
+    <h2>1. 管材與管徑</h2>
+    <div class="row"><label>管材</label>
+      <select id="mat">
+        <option value="steel" selected>鋼管（77.0 kN/m³）</option>
+        <option value="dip">延性鑄鐵管（70.6 kN/m³）</option>
+        <option value="pvc">PVC 管（13.7 kN/m³）</option>
+        <option value="hdpe">HDPE 管（9.4 kN/m³）</option>
+        <option value="rcp">鋼筋混凝土管（24.5 kN/m³）</option>
+        <option value="c">自行輸入</option>
+      </select></div>
+    <div class="row"><label>管材單位重 γp (kN/m³)</label><input type="number" id="gp" step="0.1" value="77"></div>
+    <div class="row"><label>管外徑 OD (mm)</label><input type="number" id="od" step="1" value="1016"></div>
+    <div class="row"><label>管壁厚 t (mm)</label><input type="number" id="t" step="0.1" value="9.5"></div>
+    <div class="row"><label>內襯、塗裝等附加重 (kN/m)<small>無則填 0</small></label><input type="number" id="wl" step="0.01" value="0"></div>
+    <div class="row"><label>管內狀態</label>
+      <select id="fill"><option value="empty" selected>空管（施工中、試壓前、排空檢修）</option><option value="full">滿水</option></select></div>
+  </div>
+
+  <div class="panel">
+    <h2>2. 埋設與地下水</h2>
+    <div class="row"><label>管頂覆土深 H (m)</label><input type="number" id="H" step="0.05" value="1.2"></div>
+    <div class="row"><label>地下水位深 dw (m)<small>自地表量起；地表淹水或回填飽和填 0</small></label><input type="number" id="dw" step="0.05" value="0.5"></div>
+    <div class="row"><label>回填土濕單位重 γ (kN/m³)<small>水位以上</small></label><input type="number" id="gs" step="0.1" value="18"></div>
+    <div class="row"><label>回填土飽和單位重 γsat (kN/m³)<small>水位以下</small></label><input type="number" id="gsat" step="0.1" value="20"></div>
+    <div class="row"><label>水單位重 γw (kN/m³)</label><input type="number" id="gw" step="0.01" value="9.81"></div>
+    <div class="row"><label>所需安全係數 FS</label><input type="number" id="fs" step="0.05" value="1.2"></div>
+    <p class="hint">常用 1.1～1.5，依契約、設計準則與地下水位資料可靠度而定。</p>
+  </div>
+
+  <div class="btns">
+    <button type="button" id="run">計算</button>
+    <button type="button" class="ghost" id="copy">複製設計需求文字</button>
+  </div>
+  <div class="err" id="err"></div>
+</div>
+
+<div>
+  <div class="panel">
+    <h2>設計需求</h2>
+    <div class="req" id="req">按「計算」產生結果。</div>
+  </div>
+  <div class="panel">
+    <h2>結果</h2>
+    <div class="big" id="big"></div>
+    <svg class="chart" id="chart" viewBox="0 0 640 320" role="img" aria-label="管線埋設斷面與地下水位"></svg>
+  </div>
+  <div class="panel">
+    <h2>計算明細（每公尺管長）</h2>
+    <div style="overflow-x:auto"><table id="tbl"></table></div>
+  </div>
+  <div class="panel note">
+    <h2>計算方法</h2>
+    <p><b>浮力</b>（阿基米德原理）：管體在水位以下的排水體積乘以水單位重。水位在管身中間時，排水面積為圓弓形面積 A<sub>s</sub>，h 為管底至水位高度、R = OD/2：</p>
+    <div class="formula">A_s = R²·cos⁻¹((R − h)/R) − (R − h)·√(2Rh − h²)
+Fb = γw · A_s</div>
+    <p><b>抗浮重量</b>：管重 Wp、管內水重 Ww（滿水時）與管頂土重 Ws。土重取管頂正上方寬度等於 OD 的土柱，加上管頂至管中心兩側的肩部土（面積 (1/2 − π/8)·OD² ≈ 0.1073·OD²，Uni-Bell、ASCE 管線浮力檢核常用）；水位以下改用有效單位重 γ′ = γsat − γw，肩部土依水位所在高度比例分配：</p>
+    <div class="formula">Ws = OD·(γ·H₁ + γ′·H₂) + 0.1073·OD²·γ̄
+FS = (Wp + Ww + Ws) / Fb</div>
+    <p>H₁、H₂ 為管頂土柱在水位以上、以下的厚度。本法不計土柱兩側剪力，結果偏保守。另檢核地下水位上升至地表的情況，並以二分法反算達到所需安全係數的最小覆土。</p>
+    <div class="warn">本工具僅供初步檢核與教學參考。回填未夯實、液化或沖刷時土重可能無法發揮，應另行評估；抗浮措施（覆土、混凝土包覆、配重塊、錨定）由簽證技師依現地條件設計。</div>
+  </div>
+
+</div>
+</main>
+
+<footer>© 儒鴻結構土木技師事務所 · Ju Hong Structural · <a href="terms.html">使用條款</a> · <a href="privacy.html">隱私權政策</a></footer>
+
+<script>
+(function(){
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function fmt(x, d){ if(!isFinite(x)) return '–'; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function copyReq(){
+    var t = $('req').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ $('copy').textContent = '已複製'; setTimeout(function(){ $('copy').textContent = '複製設計需求文字'; }, 1500); });
+  }
+
+  var MAT = { steel: 77.0, dip: 70.6, pvc: 13.7, hdpe: 9.4, rcp: 24.5 };
+  function seg(R, h){ if (h <= 0) return 0; if (h >= 2 * R) return Math.PI * R * R; return R * R * Math.acos((R - h) / R) - (R - h) * Math.sqrt(2 * R * h - h * h); }
+  function calc(p, H, dw){
+    var OD = p.od / 1000, R = OD / 2, ID = OD - 2 * p.t / 1000;
+    var hs = Math.min(OD, Math.max(0, H + OD - dw));
+    var Fb = p.gw * seg(R, hs);
+    var Wp = p.gp * Math.PI / 4 * (OD * OD - ID * ID) + p.wl;
+    var Ww = p.fill === 'full' ? p.gw * Math.PI / 4 * ID * ID : 0;
+    var gsub = p.gsat - p.gw;
+    var H1 = Math.min(H, Math.max(0, dw)), H2 = H - H1;
+    var shTop = H, shBot = H + R, wetFrac = Math.min(1, Math.max(0, (shBot - Math.max(dw, shTop)) / R));
+    var gbar = p.gs * (1 - wetFrac) + gsub * wetFrac;
+    var Wcol = OD * (p.gs * H1 + gsub * H2), Wsh = (0.5 - Math.PI / 8) * OD * OD * gbar;
+    var Ws = Wcol + Wsh, Wr = Wp + Ww + Ws;
+    return { OD: OD, ID: ID, hs: hs, Fb: Fb, Wp: Wp, Ww: Ww, H1: H1, H2: H2, gsub: gsub, gbar: gbar, Wcol: Wcol, Wsh: Wsh, Ws: Ws, Wr: Wr,
+             FS: Fb > 0 ? Wr / Fb : Infinity };
+  }
+  function minCover(p, dwMode){
+    var f = function(H){ var c = calc(p, H, dwMode === 'surface' ? 0 : p.dw); return c.FS - p.fs; };
+    if (f(0) >= 0) return 0;
+    var lo = 0, hi = 0.5;
+    while (f(hi) < 0) { hi *= 2; if (hi > 200) return null; }
+    for (var k = 0; k < 80; k++) { var m = (lo + hi) / 2; if (f(m) >= 0) hi = m; else lo = m; }
+    return hi;
+  }
+  function compute(p){
+    if (!(p.od > 0 && p.t > 0 && p.gp > 0 && p.gs > 0 && p.gsat > p.gw && p.gw > 0 && p.fs > 0)) throw new Error('請確認各欄位皆為正值，且飽和單位重大於水單位重。');
+    if (!(p.H >= 0 && p.dw >= 0)) throw new Error('覆土深與地下水位深不可為負。');
+    if (2 * p.t >= p.od) throw new Error('管壁厚過大，須小於管外徑的一半。');
+    var c = calc(p, p.H, p.dw), s = calc(p, p.H, 0);
+    c.ok = c.FS >= p.fs; s.ok = s.FS >= p.fs;
+    c.need = c.ok ? 0 : p.fs * c.Fb - c.Wr; s.need = s.ok ? 0 : p.fs * s.Fb - s.Wr;
+    return { cur: c, sur: s, hmin: minCover(p, 'given'), hminS: minCover(p, 'surface') };
+  }
+  window.PipeBuoyancy = { compute: compute, seg: seg };
+
+  function read(){
+    return { gp: num('gp'), od: num('od'), t: num('t'), wl: num('wl') || 0, fill: $('fill').value, H: num('H'), dw: num('dw'),
+             gs: num('gs'), gsat: num('gsat'), gw: num('gw'), fs: num('fs') };
+  }
+  $('mat').addEventListener('change', function(){ if (MAT[this.value]) $('gp').value = MAT[this.value]; });
+  function fsTxt(x){ return isFinite(x) ? fmt(x, 2) : '∞'; }
+  function chart(p, c){
+    var W = 640, H = 320, OD = c.OD, depth = p.H + OD + Math.max(0.4, OD * 0.4);
+    var sc = Math.min((H - 50) / depth, 260 / Math.max(OD, 0.3) * 0.5), cx = W / 2, top = 30;
+    var y = function(d){ return top + d * sc; }, r = OD / 2 * sc;
+    var s = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#FDFCF8"/>';
+    s += '<rect x="40" y="' + y(0) + '" width="' + (W - 80) + '" height="' + (y(depth) - y(0)) + '" fill="#E9E1CF"/>';
+    var dwc = Math.min(p.dw, depth);
+    s += '<rect x="40" y="' + y(dwc) + '" width="' + (W - 80) + '" height="' + (y(depth) - y(dwc)) + '" fill="#CFE3F1" opacity="0.75"/>';
+    s += '<line x1="40" x2="' + (W - 40) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#5C5442" stroke-width="2"/>';
+    s += '<rect x="' + (cx - r) + '" y="' + y(0) + '" width="' + (2 * r) + '" height="' + (y(p.H + OD / 2) - y(0)) + '" fill="none" stroke="#C9A24A" stroke-width="1.6" stroke-dasharray="5 4"/>';
+    s += '<circle cx="' + cx + '" cy="' + y(p.H + OD / 2) + '" r="' + r + '" fill="' + (p.fill === 'full' ? '#9CC7E6' : '#FDFCF8') + '" stroke="#143257" stroke-width="3"/>';
+    s += '<line x1="40" x2="' + (W - 40) + '" y1="' + y(dwc) + '" y2="' + y(dwc) + '" stroke="#3B9DD8" stroke-width="1.8"/>';
+    s += '<text x="' + (W - 44) + '" y="' + (y(dwc) - 6) + '" font-size="12" text-anchor="end" fill="#1F6FA8">▽ 地下水位 ' + fmt(p.dw, 2) + ' m</text>';
+    s += '<text x="44" y="' + (y(0) - 8) + '" font-size="12" fill="#5C5442">地表</text>';
+    s += '<line x1="' + (cx + r + 24) + '" x2="' + (cx + r + 24) + '" y1="' + y(0) + '" y2="' + y(p.H) + '" stroke="#5C5442"/><text x="' + (cx + r + 30) + '" y="' + ((y(0) + y(p.H)) / 2 + 4) + '" font-size="12" fill="#5C5442">H = ' + fmt(p.H, 2) + ' m</text>';
+    s += '<text x="' + cx + '" y="' + (y(p.H + OD / 2) + 4) + '" font-size="12" text-anchor="middle" fill="#143257">OD ' + fmt(p.od, 0) + '</text>';
+    s += '<text x="44" y="' + (H - 10) + '" font-size="11" fill="#5C5442">金色虛線：計入的管頂土柱（寬 = OD）</text>';
+    return s;
+  }
+  function run(){
+    $('err').textContent = '';
+    var p = read(), R;
+    try { R = compute(p); } catch (e) { $('err').textContent = e.message; return; }
+    var c = R.cur, s = R.sur, L = [];
+    L.push('每公尺浮力 ' + fmt(c.Fb, 2) + ' kN/m，抗浮重 ' + fmt(c.Wr, 2) + ' kN/m（管 ' + fmt(c.Wp, 2) + '、管內水 ' + fmt(c.Ww, 2) + '、土 ' + fmt(c.Ws, 2) + '）。');
+    L.push('現況水位 FS = ' + fsTxt(c.FS) + '，需求 ' + fmt(p.fs, 2) + '，' + (c.ok ? 'OK。' : 'NG，每公尺尚缺 ' + fmt(c.need, 2) + ' kN 的抗浮重。'));
+    L.push('地下水位達地表時 FS = ' + fsTxt(s.FS) + '，' + (s.ok ? 'OK。' : 'NG，每公尺尚缺 ' + fmt(s.need, 2) + ' kN。'));
+    L.push('達所需安全係數的最小覆土：現況水位 ' + (R.hmin === null ? '無法以覆土達成' : fmt(R.hmin, 2) + ' m') + '；水位達地表 ' + (R.hminS === null ? '無法以覆土達成' : fmt(R.hminS, 2) + ' m') + '。');
+    if (!c.ok || !s.ok) L.push('對策：加深覆土、混凝土包覆或配重塊、管線錨定，或施工期間降水並保持管內注水。');
+    $('req').textContent = L.join('\n');
+    $('big').innerHTML = '<div><b>' + fmt(c.Fb, 2) + '</b><span>浮力 Fb (kN/m)</span></div>' +
+      '<div><b>' + fmt(c.Wr, 2) + '</b><span>抗浮重 (kN/m)</span></div>' +
+      '<div><b class="verdict ' + (c.ok ? 'ok' : 'ng') + '">' + fsTxt(c.FS) + '</b><span>FS（現況水位）</span></div>' +
+      '<div><b class="verdict ' + (s.ok ? 'ok' : 'ng') + '">' + fsTxt(s.FS) + '</b><span>FS（水位達地表）</span></div>';
+    $('chart').innerHTML = chart(p, c);
+    var row = function(n, a, b, u){ return '<tr><td>' + n + '</td><td>' + a + '</td><td>' + b + '</td><td>' + u + '</td></tr>'; };
+    var vrd = function(x){ return '<span class="' + (x ? 'ok' : 'ng') + '">' + (x ? 'OK' : 'NG') + '</span>'; };
+    $('tbl').innerHTML = '<tr><th>項目</th><th>現況水位</th><th>水位達地表</th><th>單位</th></tr>' +
+      row('管內徑', fmt(c.ID * 1000, 1), fmt(s.ID * 1000, 1), 'mm') +
+      row('管身浸水高度 h', fmt(c.hs, 3), fmt(s.hs, 3), 'm') +
+      row('浮力 Fb', fmt(c.Fb, 3), fmt(s.Fb, 3), 'kN/m') +
+      row('管重 Wp', fmt(c.Wp, 3), fmt(s.Wp, 3), 'kN/m') +
+      row('管內水重 Ww', fmt(c.Ww, 3), fmt(s.Ww, 3), 'kN/m') +
+      row('土柱（水位上 / 下厚度）', fmt(c.H1, 2) + ' / ' + fmt(c.H2, 2), fmt(s.H1, 2) + ' / ' + fmt(s.H2, 2), 'm') +
+      row('土柱重', fmt(c.Wcol, 3), fmt(s.Wcol, 3), 'kN/m') +
+      row('肩部土重', fmt(c.Wsh, 3), fmt(s.Wsh, 3), 'kN/m') +
+      row('抗浮重合計', fmt(c.Wr, 3), fmt(s.Wr, 3), 'kN/m') +
+      row('安全係數 FS', fsTxt(c.FS) + ' ' + vrd(c.ok), fsTxt(s.FS) + ' ' + vrd(s.ok), '–') +
+      row('達 FS 的最小覆土', R.hmin === null ? '–' : fmt(R.hmin, 2), R.hminS === null ? '–' : fmt(R.hminS, 2), 'm');
+  }
+  $('run').addEventListener('click', run);
+  $('copy').addEventListener('click', copyReq);
+  run();
+})();
+</script>
+</body>
+</html>
