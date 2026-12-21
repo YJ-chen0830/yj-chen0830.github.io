@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>管線水錘壓力計算 · 工程計算中心 · Ju Hong Structural</title>
+<meta name="description" content="輸入管材、管徑壁厚、流速與關閥時間，計算壓力波速、急速或緩慢關閥的水錘壓力上升，檢核最大壓力與負壓、水柱分離風險。">
+<link rel="canonical" href="https://juhongstructural.com/water-hammer.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-23YS9T7EEK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-23YS9T7EEK');
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="管線水錘壓力計算 · 工程計算中心">
+<meta property="og:description" content="壓力波速、Joukowsky 與 Michaud 水錘壓力，檢核最大壓力與負壓，附沿線壓力包絡圖。">
+<meta property="og:url" content="https://juhongstructural.com/water-hammer.html">
+<meta property="og:image" content="https://juhongstructural.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{min-height:100%;background:#F8F6F0;color:#211F19;font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+header{border-bottom:1px solid #E4DFD1;background:#fff;}
+.nav{max-width:1180px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.brand-icon{font-size:22px;}
+.brand-text-sub{font-family:"Archivo",sans-serif;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#9A7B2A;}
+.brand-text-main{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:600;color:#0A1A33;}
+.back-link{font-size:13px;font-weight:500;color:#143257;text-decoration:none;}
+.back-link:hover{text-decoration:underline;}
+.hero{background:linear-gradient(135deg,#0A1A33,#143257);padding:40px 28px 34px;border-bottom:2px solid #C9A24A;}
+.hero-inner{max-width:1180px;margin:0 auto;}
+.hero-eyebrow{font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#D9B96E;margin-bottom:10px;}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:30px;line-height:1.3;font-weight:600;color:#fff;margin-bottom:10px;}
+.hero p{font-size:14.5px;line-height:1.9;color:#C9C4B4;max-width:80ch;}
+main{max-width:1180px;margin:0 auto;padding:32px 28px 80px;display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start;}
+main>div{min-width:0;}
+@media(max-width:960px){main{grid-template-columns:1fr;padding:24px 16px 60px;}}
+@media(max-width:480px){.row{grid-template-columns:1fr 110px;}.panel{padding:16px 14px;}}
+.panel{background:#fff;border:1px solid #E4DFD1;border-radius:10px;padding:18px 20px;margin-bottom:18px;}
+.panel h2{font-family:"Noto Serif TC",serif;font-size:17px;font-weight:600;color:#0A1A33;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #C9A24A;}
+.panel h3{font-size:14px;font-weight:700;color:#143257;margin:14px 0 8px;}
+.row{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;margin-bottom:8px;}
+.row label{font-size:13px;color:#3A362E;line-height:1.4;}
+.row label small{display:block;color:#8C8576;font-size:11.5px;}
+input[type=number],input[type=text],select,textarea{width:100%;padding:7px 9px;border:1px solid #CBC5B6;border-radius:5px;font-family:"Archivo","Noto Sans TC",sans-serif;font-size:13px;background:#FDFCF8;color:#211F19;}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;resize:vertical;}
+input:focus,select:focus,textarea:focus{outline:2px solid #C9A24A;outline-offset:0;border-color:#C9A24A;}
+.hint{font-size:12px;color:#8C8576;line-height:1.6;margin:4px 0 8px;}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+button{font-family:"Noto Sans TC",sans-serif;font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:5px;border:1px solid #0A1A33;background:#0A1A33;color:#fff;cursor:pointer;}
+button.ghost{background:#fff;color:#143257;border-color:#CBC5B6;}
+button:hover{opacity:.92;}
+.req{background:#FBF7EC;border:1px solid #E3CE96;border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.9;white-space:pre-wrap;color:#211F19;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;}
+th,td{padding:7px 8px;border-bottom:1px solid #EFEBE2;text-align:right;font-variant-numeric:tabular-nums;}
+th{background:#F4F1E8;color:#143257;font-weight:700;font-size:12.5px;}
+th:first-child,td:first-child{text-align:left;}
+td.ok{color:#2F6B3F;font-weight:700;}
+td.ng{color:#9B3A2E;font-weight:700;}
+.chart{width:100%;height:auto;display:block;margin-top:6px;}
+.note{font-size:13px;line-height:1.85;color:#3A362E;}
+.note p{margin-bottom:8px;}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#F4F1E8;border-radius:5px;padding:8px 10px;margin:6px 0 10px;overflow-x:auto;white-space:pre;}
+.warn{background:#FCF1EF;border:1px solid #E7B9B1;color:#7A2E24;border-radius:8px;padding:10px 14px;font-size:12.5px;line-height:1.8;margin-top:10px;}
+.err{color:#9B3A2E;font-size:13px;margin-top:8px;}
+footer{max-width:1180px;margin:0 auto;padding:0 28px 40px;font-size:12px;color:#8C8576;line-height:1.8;}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:6px;}
+.big div{background:#F4F1E8;border-radius:8px;padding:10px 12px;}
+.big b{display:block;font-family:"Archivo",sans-serif;font-size:21px;color:#0A1A33;}
+.big span{font-size:12px;color:#5C5442;}
+.verdict{font-weight:700;}
+.verdict.ok{color:#2F6B3F;}.verdict.ng{color:#9B3A2E;}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand">
+      <div class="brand-icon">📐</div>
+      <div>
+        <div class="brand-text-sub">Ju Hong Structural</div>
+        <div class="brand-text-main">工程計算中心</div>
+      </div>
+    </a>
+    <a href="index.html#sec-hydraulics" class="back-link">← 返回水利計算</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Hydraulics · Water Hammer</div>
+    <h1>管線水錘壓力計算</h1>
+    <p>輸入管材、管徑壁厚、流速與關閥時間，計算壓力波速與水錘壓力上升，判斷急速或緩慢關閥，檢核最大壓力是否超過管材容許值、最小壓力是否出現負壓或水柱分離，並畫出沿線壓力包絡線。</p>
+  </div>
+</section>
+
+<main>
+<div>
+  <div class="panel">
+    <h2>1. 管材與管徑</h2>
+    <div class="row"><label>管材</label>
+      <select id="mat">
+        <option value="dip" selected>延性鑄鐵管（DIP）</option>
+        <option value="steel">鋼管</option>
+        <option value="pvc">PVC 管</option>
+        <option value="hdpe">HDPE 管</option>
+        <option value="c">自行輸入</option>
+      </select></div>
+    <div class="row"><label>管材彈性模數 E (GPa)<small>選管材會自動帶入，可修改</small></label><input type="number" id="E" step="1" value="166"></div>
+    <div class="row"><label>蒲松比 ν</label><input type="number" id="nu" step="0.01" value="0.28"></div>
+    <div class="row"><label>管外徑 OD (mm)</label><input type="number" id="od" step="1" value="635"></div>
+    <div class="row"><label>管壁厚 e (mm)<small>內襯不計入</small></label><input type="number" id="e" step="0.1" value="9.9"></div>
+    <div class="row"><label>管線縱向約束</label>
+      <select id="sup">
+        <option value="joint" selected>接頭可伸縮（推入式接頭等），c₁ = 1</option>
+        <option value="up">僅上游端固定，c₁ = 1 − ν/2</option>
+        <option value="full">全線固定（銲接、埋設拘束），c₁ = 1 − ν²</option>
+      </select></div>
+  </div>
+
+  <div class="panel">
+    <h2>2. 流況與操作</h2>
+    <div class="row"><label>輸入方式</label>
+      <select id="qmode"><option value="v" selected>流速 V (m/s)</option><option value="q">流量 Q (CMD)</option></select></div>
+    <div class="row" id="vRow"><label>初始流速 V₀ (m/s)</label><input type="number" id="v0" step="0.1" value="1.5"></div>
+    <div class="row" id="qRow" style="display:none"><label>初始流量 Q (CMD)<small>立方公尺／日</small></label><input type="number" id="q" step="100" value="40000"></div>
+    <div class="row"><label>關閥後流速 V₁ (m/s)<small>完全關閉為 0</small></label><input type="number" id="v1" step="0.1" value="0"></div>
+    <div class="row"><label>管線長度 L (m)<small>閥門至上游水池或開口端</small></label><input type="number" id="L" step="10" value="2000"></div>
+    <div class="row"><label>有效關閥時間 Tc (s)</label><input type="number" id="tc" step="0.5" value="15"></div>
+    <div class="row"><label>水的體積彈性模數 K (GPa)<small>20°C 約 2.19</small></label><input type="number" id="K" step="0.01" value="2.19"></div>
+    <div class="row"><label>水的密度 ρ (kg/m³)</label><input type="number" id="rho" step="1" value="998"></div>
+  </div>
+
+  <div class="panel">
+    <h2>3. 壓力檢核</h2>
+    <div class="row"><label>穩態工作壓力 Pw (kgf/cm²)<small>閥門處</small></label><input type="number" id="pw" step="0.5" value="6"></div>
+    <div class="row"><label>管材容許最大壓力 (kgf/cm²)<small>含水錘，依管材規範或廠商資料</small></label><input type="number" id="pa" step="0.5" value="25"></div>
+  </div>
+
+  <div class="btns">
+    <button type="button" id="run">計算</button>
+    <button type="button" class="ghost" id="copy">複製設計需求文字</button>
+  </div>
+  <div class="err" id="err"></div>
+</div>
+
+<div>
+  <div class="panel">
+    <h2>設計需求</h2>
+    <div class="req" id="req">按「計算」產生結果。</div>
+  </div>
+  <div class="panel">
+    <h2>結果</h2>
+    <div class="big" id="big"></div>
+    <svg class="chart" id="chart" viewBox="0 0 640 300" role="img" aria-label="沿管線最大與最小壓力包絡線"></svg>
+  </div>
+  <div class="panel">
+    <h2>計算明細</h2>
+    <div style="overflow-x:auto"><table id="tbl"></table></div>
+  </div>
+  <div class="panel note">
+    <h2>計算方法</h2>
+    <p><b>壓力波速</b>（Wylie &amp; Streeter, <i>Fluid Transients in Systems</i>, 1993；AWWA M11 第 5 章採相同式），D 為管內徑（OD − 2e）：</p>
+    <div class="formula">a = √[ (K/ρ) ÷ (1 + (K/E)·(D/e)·c₁) ]</div>
+    <p><b>壓力波往返時間</b>：Tr = 2L / a。</p>
+    <p><b>急速關閥</b>（Tc ≤ Tr，Joukowsky 式）：</p>
+    <div class="formula">ΔH = a·ΔV / g</div>
+    <p><b>緩慢關閥</b>（Tc &gt; Tr，Michaud 近似式，假設流速隨時間線性減少）：</p>
+    <div class="formula">ΔH = 2·L·ΔV / (g·Tc)</div>
+    <p>最大壓力 = Pw + ΔP，最小壓力 = Pw − ΔP（ΔP = ρ·g·ΔH）。最小壓力低於水的蒸汽壓（約 −10.1 m 水柱，表壓）時可能發生水柱分離，再合流時壓力可能遠高於上式。</p>
+    <p><b>壓力包絡線</b>：急速關閥時，自閥門起 L − a·Tc/2 範圍內為全額 ΔH，其後線性降到上游端為 0；緩慢關閥時自閥門線性降到上游端為 0。圖中工作壓力假設沿線相同，實際應依水力坡降線修正。</p>
+    <p><b>管材 E 參考值</b>：鋼 207 GPa、延性鑄鐵 166 GPa、PVC 2.76 GPa（AWWA M23）、HDPE 約 0.8–1.1 GPa（依等級與廠商資料）。</p>
+    <div class="warn">本工具僅供初步檢核與教學參考。實際關閥特性、泵停機、空氣閥與分支管會使水錘行為改變，重要管線應以特性線法（MOC）等暫態分析軟體檢核。設計責任由簽證技師負責。</div>
+  </div>
+
+</div>
+</main>
+
+<footer>© 儒鴻結構土木技師事務所 · Ju Hong Structural · <a href="terms.html">使用條款</a> · <a href="privacy.html">隱私權政策</a></footer>
+
+<script>
+(function(){
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function fmt(x, d){ if(!isFinite(x)) return '–'; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function copyReq(){
+    var t = $('req').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ $('copy').textContent = '已複製'; setTimeout(function(){ $('copy').textContent = '複製設計需求文字'; }, 1500); });
+  }
+
+  var MAT = { dip: { E: 166, nu: 0.28, name: '延性鑄鐵管' }, steel: { E: 207, nu: 0.30, name: '鋼管' },
+              pvc: { E: 2.76, nu: 0.45, name: 'PVC 管' }, hdpe: { E: 0.9, nu: 0.45, name: 'HDPE 管' } };
+  var G = 9.80665, VAP = -10.1;
+  function compute(p){
+    if (!(p.E > 0 && p.od > 0 && p.e > 0 && p.L > 0 && p.tc > 0 && p.K > 0 && p.rho > 0)) throw new Error('請確認各欄位皆為正值。');
+    if (2 * p.e >= p.od) throw new Error('管壁厚過大，須小於管外徑的一半。');
+    var D = (p.od - 2 * p.e) / 1000, c1 = p.sup === 'up' ? 1 - p.nu / 2 : p.sup === 'full' ? 1 - p.nu * p.nu : 1;
+    var A = Math.PI * D * D / 4;
+    var v0 = p.qmode === 'q' ? p.q / 86400 / A : p.v0;
+    if (!(v0 >= 0)) throw new Error('請輸入初始流速或流量。');
+    var dV = Math.abs(v0 - p.v1);
+    var a = Math.sqrt((p.K * 1e9 / p.rho) / (1 + (p.K / p.E) * (D * 1000 / p.e) * c1));
+    var Tr = 2 * p.L / a, rapid = p.tc <= Tr;
+    var dHj = a * dV / G, dH = rapid ? dHj : 2 * p.L * dV / (G * p.tc);
+    var kgf = p.rho * G / 98066.5;
+    var dP = dH * kgf, pmax = p.pw + dP, pmin = p.pw - dP;
+    var hw = p.pw / kgf, hmin = hw - dH;
+    var full = rapid ? Math.max(0, p.L - a * p.tc / 2) : 0;
+    var tcSafe = 2 * p.L * dV / (G * Math.max(1e-9, (p.pa - p.pw) / kgf));
+    return { D: D, c1: c1, A: A, v0: v0, dV: dV, a: a, Tr: Tr, rapid: rapid, dHj: dHj, dH: dH, dP: dP, pmax: pmax, pmin: pmin,
+             hw: hw, hmin: hmin, full: full, okMax: pmax <= p.pa, neg: pmin < 0, sep: hmin <= VAP,
+             tcSafe: p.pa > p.pw ? Math.max(tcSafe, Tr) : null, kgf: kgf };
+  }
+  window.WaterHammer = { compute: compute };
+
+  function read(){
+    return { mat: $('mat').value, E: num('E'), nu: num('nu'), od: num('od'), e: num('e'), sup: $('sup').value, qmode: $('qmode').value,
+             v0: num('v0'), q: num('q'), v1: num('v1') || 0, L: num('L'), tc: num('tc'), K: num('K'), rho: num('rho'), pw: num('pw'), pa: num('pa') };
+  }
+  $('mat').addEventListener('change', function(){ var m = MAT[this.value]; if (m) { $('E').value = m.E; $('nu').value = m.nu; } });
+  $('qmode').addEventListener('change', function(){ var q = this.value === 'q'; $('qRow').style.display = q ? '' : 'none'; $('vRow').style.display = q ? 'none' : ''; });
+  function chart(p, R){
+    var W = 640, H = 300, L = 60, Rm = 20, T = 24, B = 44;
+    var hi = Math.max(p.pa, R.pmax) * 1.1, lo = Math.min(0, R.pmin, VAP * R.kgf) * 1.1;
+    if (lo > -1) lo = -1;
+    var x = function(s){ return L + s / p.L * (W - L - Rm); }, y = function(v){ return T + (hi - v) / (hi - lo) * (H - T - B); };
+    var env = function(s){ if (R.rapid) return s <= R.full ? 1 : (p.L - s) / Math.max(1e-9, p.L - R.full); return (p.L - s) / p.L; };
+    var s = '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#FDFCF8"/>';
+    for (var g = 0; g <= 5; g++) { var v = lo + (hi - lo) * g / 5; s += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#EFEBE2"/><text x="' + (L - 6) + '" y="' + (y(v) + 4) + '" font-size="11" text-anchor="end" fill="#8C8576">' + fmt(v, 1) + '</text>'; }
+    s += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#8C8576" stroke-width="1"/>';
+    s += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(p.pa) + '" y2="' + y(p.pa) + '" stroke="#9B3A2E" stroke-width="1.4" stroke-dasharray="6 4"/><text x="' + (W - Rm) + '" y="' + (y(p.pa) - 5) + '" font-size="11.5" text-anchor="end" fill="#9B3A2E">容許最大壓力</text>';
+    s += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(VAP * R.kgf) + '" y2="' + y(VAP * R.kgf) + '" stroke="#9B3A2E" stroke-width="1" stroke-dasharray="2 3"/><text x="' + (W - Rm) + '" y="' + (y(VAP * R.kgf) + 14) + '" font-size="11" text-anchor="end" fill="#9B3A2E">蒸汽壓（水柱分離）</text>';
+    s += '<line x1="' + x(0) + '" x2="' + x(p.L) + '" y1="' + y(p.pw) + '" y2="' + y(p.pw) + '" stroke="#143257" stroke-width="1.6"/><text x="' + (L + 4) + '" y="' + (y(p.pw) - 5) + '" font-size="11.5" fill="#143257">工作壓力</text>';
+    var up = [], dn = [];
+    for (var k = 0; k <= 60; k++) { var ss = p.L * k / 60, f = env(ss); up.push(x(ss) + ',' + y(p.pw + R.dP * f)); dn.push(x(ss) + ',' + y(p.pw - R.dP * f)); }
+    s += '<polyline points="' + up.join(' ') + '" fill="none" stroke="#C9A24A" stroke-width="2.4"/>';
+    s += '<polyline points="' + dn.join(' ') + '" fill="none" stroke="#3B9DD8" stroke-width="2.4"/>';
+    s += '<text x="' + L + '" y="' + (H - 24) + '" font-size="11" fill="#5C5442">閥門</text><text x="' + (W - Rm) + '" y="' + (H - 24) + '" font-size="11" text-anchor="end" fill="#5C5442">上游端（L = ' + fmt(p.L, 0) + ' m）</text>';
+    s += '<text x="' + L + '" y="' + (H - 8) + '" font-size="11" fill="#5C5442">金色：最大壓力包絡　藍色：最小壓力包絡　單位 kgf/cm²</text>';
+    return s;
+  }
+  function run(){
+    $('err').textContent = '';
+    var p = read(), R;
+    try { R = compute(p); } catch (e) { $('err').textContent = e.message; return; }
+    var L = [];
+    L.push('管內徑 D = ' + fmt(R.D * 1000, 1) + ' mm，壓力波速 a = ' + fmt(R.a, 0) + ' m/s，往返時間 2L/a = ' + fmt(R.Tr, 2) + ' s。');
+    L.push('流速變化 ΔV = ' + fmt(R.dV, 2) + ' m/s，關閥時間 ' + fmt(p.tc, 1) + ' s，屬' + (R.rapid ? '急速關閥（Joukowsky）' : '緩慢關閥（Michaud 近似）') + '。');
+    L.push('水錘壓力上升 ΔH = ' + fmt(R.dH, 1) + ' m（' + fmt(R.dP, 2) + ' kgf/cm²）；若瞬間關閉為 ' + fmt(R.dHj, 1) + ' m。');
+    L.push('最大壓力 ' + fmt(R.pmax, 2) + ' kgf/cm²，' + (R.okMax ? '不超過' : '超過') + '容許 ' + fmt(p.pa, 1) + ' kgf/cm²' + (R.okMax ? '，OK。' : '，NG。'));
+    L.push('最小壓力 ' + fmt(R.pmin, 2) + ' kgf/cm²' + (R.sep ? '，低於蒸汽壓，可能發生水柱分離，應設置空氣閥、調壓設施或延長關閥時間。' : R.neg ? '，出現負壓，應檢討空氣閥配置與管材抗負壓能力。' : '，無負壓。'));
+    if (!R.okMax && R.tcSafe !== null) L.push('建議：有效關閥時間不少於約 ' + fmt(Math.ceil(R.tcSafe * 2) / 2, 1) + ' s（以 Michaud 式反算），或設置洩壓、調壓設施。');
+    $('req').textContent = L.join('\n');
+    $('big').innerHTML = '<div><b>' + fmt(R.a, 0) + '</b><span>壓力波速 a (m/s)</span></div>' +
+      '<div><b>' + fmt(R.dP, 2) + '</b><span>水錘壓力 ΔP (kgf/cm²)</span></div>' +
+      '<div><b class="verdict ' + (R.okMax ? 'ok' : 'ng') + '">' + fmt(R.pmax, 2) + '</b><span>最大壓力 (kgf/cm²)</span></div>' +
+      '<div><b class="verdict ' + (R.neg ? 'ng' : 'ok') + '">' + fmt(R.pmin, 2) + '</b><span>最小壓力 (kgf/cm²)</span></div>';
+    $('chart').innerHTML = chart(p, R);
+    var rows = [
+      ['管內徑 D', fmt(R.D * 1000, 1), 'mm', ''], ['D / e', fmt(R.D * 1000 / p.e, 1), '–', ''], ['約束係數 c₁', fmt(R.c1, 3), '–', ''],
+      ['初始流速 V₀', fmt(R.v0, 3), 'm/s', p.qmode === 'q' ? '由 Q 換算' : ''], ['壓力波速 a', fmt(R.a, 1), 'm/s', ''],
+      ['往返時間 2L/a', fmt(R.Tr, 3), 's', R.rapid ? 'Tc ≤ 2L/a，急速關閥' : 'Tc > 2L/a，緩慢關閥'],
+      ['Joukowsky ΔH', fmt(R.dHj, 2), 'm', '瞬間關閉上限'], ['採用 ΔH', fmt(R.dH, 2), 'm', ''], ['水錘壓力 ΔP', fmt(R.dP, 3), 'kgf/cm²', ''],
+      ['全額 ΔH 範圍', fmt(R.full, 0), 'm', '自閥門量起'],
+      ['最大壓力', fmt(R.pmax, 3), 'kgf/cm²', R.okMax ? 'OK' : 'NG'], ['最小壓力', fmt(R.pmin, 3), 'kgf/cm²', R.sep ? '水柱分離' : R.neg ? '負壓' : 'OK']
+    ];
+    $('tbl').innerHTML = '<tr><th>項目</th><th>數值</th><th>單位</th><th>說明</th></tr>' + rows.map(function(r){
+      var c = r[3] === 'OK' ? 'ok' : (r[3] === 'NG' || r[3] === '負壓' || r[3] === '水柱分離') ? 'ng' : '';
+      return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="' + c + '">' + esc(r[3]) + '</td></tr>';
+    }).join('');
+  }
+  $('run').addEventListener('click', run);
+  $('copy').addEventListener('click', copyReq);
+  run();
+})();
+</script>
+</body>
+</html>
