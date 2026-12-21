@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>混凝土配比設計（ACI 211.1） · 工程計算中心 · Ju Hong Structural</title>
+<meta name="description" content="依 ACI 211.1 絕對體積法，由 f′c、坍度、粗骨材最大粒徑與骨材性質求配比強度、水灰比與每立方公尺水、水泥、粗細骨材用量，並做含水量修正。">
+<link rel="canonical" href="https://juhongstructural.com/concrete-mix-design.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-23YS9T7EEK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-23YS9T7EEK');
+</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="混凝土配比設計（ACI 211.1） · 工程計算中心">
+<meta property="og:description" content="ACI 211.1 絕對體積法：配比強度、水灰比、每 m³ 材料用量與骨材含水量修正。">
+<meta property="og:url" content="https://juhongstructural.com/concrete-mix-design.html">
+<meta property="og:image" content="https://juhongstructural.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{min-height:100%;background:#F8F6F0;color:#211F19;font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+header{border-bottom:1px solid #E4DFD1;background:#fff;}
+.nav{max-width:1180px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.brand-icon{font-size:22px;}
+.brand-text-sub{font-family:"Archivo",sans-serif;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#9A7B2A;}
+.brand-text-main{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:600;color:#0A1A33;}
+.back-link{font-size:13px;font-weight:500;color:#143257;text-decoration:none;}
+.back-link:hover{text-decoration:underline;}
+.hero{background:linear-gradient(135deg,#0A1A33,#143257);padding:40px 28px 34px;border-bottom:2px solid #C9A24A;}
+.hero-inner{max-width:1180px;margin:0 auto;}
+.hero-eyebrow{font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#D9B96E;margin-bottom:10px;}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:30px;line-height:1.3;font-weight:600;color:#fff;margin-bottom:10px;}
+.hero p{font-size:14.5px;line-height:1.9;color:#C9C4B4;max-width:80ch;}
+main{max-width:1180px;margin:0 auto;padding:32px 28px 80px;display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start;}
+main>div{min-width:0;}
+@media(max-width:960px){main{grid-template-columns:1fr;padding:24px 16px 60px;}}
+@media(max-width:480px){.row{grid-template-columns:1fr 110px;}.panel{padding:16px 14px;}}
+.panel{background:#fff;border:1px solid #E4DFD1;border-radius:10px;padding:18px 20px;margin-bottom:18px;}
+.panel h2{font-family:"Noto Serif TC",serif;font-size:17px;font-weight:600;color:#0A1A33;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #C9A24A;}
+.panel h3{font-size:14px;font-weight:700;color:#143257;margin:14px 0 8px;}
+.row{display:grid;grid-template-columns:1fr 120px;gap:8px;align-items:center;margin-bottom:8px;}
+.row label{font-size:13px;color:#3A362E;line-height:1.4;}
+.row label small{display:block;color:#8C8576;font-size:11.5px;}
+input[type=number],input[type=text],select,textarea{width:100%;padding:7px 9px;border:1px solid #CBC5B6;border-radius:5px;font-family:"Archivo","Noto Sans TC",sans-serif;font-size:13px;background:#FDFCF8;color:#211F19;}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5;resize:vertical;}
+input:focus,select:focus,textarea:focus{outline:2px solid #C9A24A;outline-offset:0;border-color:#C9A24A;}
+.hint{font-size:12px;color:#8C8576;line-height:1.6;margin:4px 0 8px;}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+button{font-family:"Noto Sans TC",sans-serif;font-size:13.5px;font-weight:500;padding:9px 16px;border-radius:5px;border:1px solid #0A1A33;background:#0A1A33;color:#fff;cursor:pointer;}
+button.ghost{background:#fff;color:#143257;border-color:#CBC5B6;}
+button:hover{opacity:.92;}
+.req{background:#FBF7EC;border:1px solid #E3CE96;border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.9;white-space:pre-wrap;color:#211F19;}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;}
+th,td{padding:7px 8px;border-bottom:1px solid #EFEBE2;text-align:right;font-variant-numeric:tabular-nums;}
+th{background:#F4F1E8;color:#143257;font-weight:700;font-size:12.5px;}
+th:first-child,td:first-child{text-align:left;}
+td.ok{color:#2F6B3F;font-weight:700;}
+td.ng{color:#9B3A2E;font-weight:700;}
+.chart{width:100%;height:auto;display:block;margin-top:6px;}
+.note{font-size:13px;line-height:1.85;color:#3A362E;}
+.note p{margin-bottom:8px;}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#F4F1E8;border-radius:5px;padding:8px 10px;margin:6px 0 10px;overflow-x:auto;white-space:pre;}
+.warn{background:#FCF1EF;border:1px solid #E7B9B1;color:#7A2E24;border-radius:8px;padding:10px 14px;font-size:12.5px;line-height:1.8;margin-top:10px;}
+.err{color:#9B3A2E;font-size:13px;margin-top:8px;}
+footer{max-width:1180px;margin:0 auto;padding:0 28px 40px;font-size:12px;color:#8C8576;line-height:1.8;}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:6px;}
+.big div{background:#F4F1E8;border-radius:8px;padding:10px 12px;}
+.big b{display:block;font-family:"Archivo",sans-serif;font-size:21px;color:#0A1A33;}
+.big span{font-size:12px;color:#5C5442;}
+.verdict{font-weight:700;}
+.verdict.ok{color:#2F6B3F;}.verdict.ng{color:#9B3A2E;}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand">
+      <div class="brand-icon">📐</div>
+      <div>
+        <div class="brand-text-sub">Ju Hong Structural</div>
+        <div class="brand-text-main">工程計算中心</div>
+      </div>
+    </a>
+    <a href="index.html#sec-materials" class="back-link">← 返回材料 &amp; 數值工具</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Materials · Concrete Mix Design</div>
+    <h1>混凝土配比設計（ACI 211.1）</h1>
+    <p>輸入規定強度、坍度、粗骨材最大粒徑與骨材性質，依 ACI 211.1 絕對體積法計算配比強度 f′cr、水灰比、空氣量與每立方公尺水、水泥、粗細骨材用量，並依骨材含水率修正拌和重量，作為試拌起點。</p>
+  </div>
+</section>
+
+<main>
+<div>
+  <div class="panel">
+    <h2>1. 強度與工作性</h2>
+    <div class="row"><label>單位</label>
+      <select id="unit"><option value="kgf">kgf/cm²</option><option value="mpa">MPa</option></select></div>
+    <div class="row"><label>規定強度 f′c</label><input type="number" id="fc" step="10" value="280"></div>
+    <div class="row"><label>試驗標準差 s<small>無統計資料時留空</small></label><input type="number" id="sd" step="1" value=""></div>
+    <div class="row"><label>標準差試驗組數 n<small>15 組以上才可用 s</small></label><input type="number" id="n" step="1" value="30"></div>
+    <div class="row"><label>坍度範圍</label>
+      <select id="slump"><option value="0">25–50 mm</option><option value="1" selected>75–100 mm</option><option value="2">150–175 mm</option></select></div>
+    <div class="row"><label>粗骨材最大粒徑</label>
+      <select id="dmax"><option value="0">9.5 mm</option><option value="1">12.5 mm</option><option value="2">19 mm</option><option value="3" selected>25 mm</option><option value="4">37.5 mm</option><option value="5">50 mm</option><option value="6">75 mm</option></select></div>
+    <div class="row"><label>輸氣</label>
+      <select id="ae"><option value="none" selected>不輸氣</option><option value="mild">輸氣，輕度暴露</option><option value="moderate">輸氣，中度暴露</option><option value="severe">輸氣，嚴重暴露</option></select></div>
+    <div class="row"><label>耐久性最大水灰比<small>依暴露類別規定；無則留空</small></label><input type="number" id="wcmax" step="0.01" value=""></div>
+  </div>
+
+  <div class="panel">
+    <h2>2. 材料性質</h2>
+    <div class="row"><label>水泥比重</label><input type="number" id="sgc" step="0.01" value="3.15"></div>
+    <div class="row"><label>粗骨材絕乾比重</label><input type="number" id="sgca" step="0.01" value="2.65"></div>
+    <div class="row"><label>粗骨材乾搗單位重 (kg/m³)</label><input type="number" id="ruw" step="10" value="1600"></div>
+    <div class="row"><label>粗骨材吸水率 (%)</label><input type="number" id="absc" step="0.1" value="0.8"></div>
+    <div class="row"><label>粗骨材含水率 (%)<small>總含水率，以絕乾重計</small></label><input type="number" id="mc" step="0.1" value="1.5"></div>
+    <div class="row"><label>細骨材絕乾比重</label><input type="number" id="sgfa" step="0.01" value="2.60"></div>
+    <div class="row"><label>細骨材細度模數 FM</label><input type="number" id="fm" step="0.05" value="2.70"></div>
+    <div class="row"><label>細骨材吸水率 (%)</label><input type="number" id="absf" step="0.1" value="1.2"></div>
+    <div class="row"><label>細骨材含水率 (%)</label><input type="number" id="mf" step="0.1" value="4.0"></div>
+  </div>
+
+  <div class="btns">
+    <button type="button" id="run">計算</button>
+    <button type="button" class="ghost" id="copy">複製設計需求文字</button>
+  </div>
+  <div class="err" id="err"></div>
+</div>
+
+<div>
+  <div class="panel">
+    <h2>設計需求</h2>
+    <div class="req" id="req">按「計算」產生結果。</div>
+  </div>
+  <div class="panel">
+    <h2>結果</h2>
+    <div class="big" id="big"></div>
+    <svg class="chart" id="chart" viewBox="0 0 640 170" role="img" aria-label="每立方公尺混凝土體積組成"></svg>
+  </div>
+  <div class="panel">
+    <h2>每立方公尺配比</h2>
+    <div style="overflow-x:auto"><table id="tbl"></table></div>
+  </div>
+  <div class="panel note">
+    <h2>計算方法</h2>
+    <p>依 ACI 211.1-91（Reapproved 2009）「普通、重質及巨積混凝土配比選擇標準方法」的絕對體積法，步驟如下：</p>
+    <p><b>1. 配比強度 f′cr</b>（ACI 318-19 第 26.4.3 節，我國混凝土工程施工規範採相同原則）。有標準差資料時（n ≥ 15，n &lt; 30 依組數放大 s：15 組 1.16、20 組 1.08、25 組 1.03，中間內插）：</p>
+    <div class="formula">f′c ≤ 35 MPa：f′cr = max(f′c + 1.34s, f′c + 2.33s − 3.5)
+f′c &gt; 35 MPa：f′cr = max(f′c + 1.34s, 0.90f′c + 2.33s)</div>
+    <p>無標準差資料時：f′c &lt; 21 MPa 加 7.0；21～35 MPa 加 8.3；超過 35 MPa 取 1.10f′c + 5.0（kgf/cm² 時對應 210、350 為界，加 70、85，或 1.10f′c + 50）。</p>
+    <p><b>2. 拌和水量與空氣量</b>：依坍度、最大粒徑與是否輸氣查 ACI 211.1 表 6.3.3（角狀碎石；圓滑骨材可酌減）。</p>
+    <p><b>3. 水灰比</b>：依 f′cr 查表 6.3.4(a) 線性內插（f′cr 15～40 MPa），再取耐久性限制的較小值。水泥量 = 水量 ÷ 水灰比。</p>
+    <p><b>4. 粗骨材量</b>：依最大粒徑與細骨材 FM 查表 6.3.6 得每單位體積混凝土的粗骨材乾搗體積，乘乾搗單位重得絕乾重。</p>
+    <p><b>5. 細骨材量</b>（絕對體積法）：</p>
+    <div class="formula">V_fa = 1 − W/1000 − C/(G_c·1000) − CA/(G_ca·1000) − 空氣
+FA = V_fa × G_fa × 1000</div>
+    <p><b>6. 含水量修正</b>：骨材濕重 = 絕乾重 ×（1 + 含水率）；拌和水 = 設計水量 − 粗骨材重 ×（含水率 − 吸水率）− 細骨材重 ×（含水率 − 吸水率）。</p>
+    <div class="warn">本工具為試拌起點，僅供初步估算與教學參考。未計入飛灰、爐石粉與化學摻料的影響；實際配比應以試拌、坍度與強度試驗調整，並符合契約與施工規範。設計責任由簽證技師負責。</div>
+  </div>
+
+</div>
+</main>
+
+<footer>© 儒鴻結構土木技師事務所 · Ju Hong Structural · <a href="terms.html">使用條款</a> · <a href="privacy.html">隱私權政策</a></footer>
+
+<script>
+(function(){
+
+  function $(id){ return document.getElementById(id); }
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : NaN; }
+  function fmt(x, d){ if(!isFinite(x)) return '–'; return (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function copyReq(){
+    var t = $('req').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ $('copy').textContent = '已複製'; setTimeout(function(){ $('copy').textContent = '複製設計需求文字'; }, 1500); });
+  }
+
+  var SIZES = [9.5, 12.5, 19, 25, 37.5, 50, 75];
+  var WATER_NA = [[207,199,190,179,166,154,130],[228,216,205,193,181,169,145],[243,228,216,202,190,178,160]];
+  var WATER_AE = [[181,175,168,160,150,142,122],[202,193,184,175,165,157,133],[216,205,197,184,174,166,154]];
+  var AIR_NA = [3, 2.5, 2, 1.5, 1, 0.5, 0.3];
+  var AIR_AE = { mild: [4.5,4.0,3.5,3.0,2.5,2.0,1.5], moderate: [6.0,5.5,5.0,4.5,4.5,4.0,3.5], severe: [7.5,7.0,6.0,6.0,5.5,5.0,4.5] };
+  var WC_F = [15, 20, 25, 30, 35, 40], WC_NA = [0.79, 0.69, 0.61, 0.54, 0.47, 0.42], WC_AE = [0.70, 0.60, 0.52, 0.45, 0.39, null];
+  var CA_FM = [2.4, 2.6, 2.8, 3.0];
+  var CA = [[0.50,0.48,0.46,0.44],[0.59,0.57,0.55,0.53],[0.66,0.64,0.62,0.60],[0.71,0.69,0.67,0.65],[0.75,0.73,0.71,0.69],[0.78,0.76,0.74,0.72],[0.82,0.80,0.78,0.76]];
+  var KMPA = 0.0980665;
+  function interp(xs, ys, x){
+    for (var k = 0; k < xs.length - 1; k++) if (x >= xs[k] && x <= xs[k + 1]) return ys[k] + (ys[k + 1] - ys[k]) * (x - xs[k]) / (xs[k + 1] - xs[k]);
+    return x < xs[0] ? ys[0] : ys[ys.length - 1];
+  }
+  function kFactor(n){ if (n >= 30) return 1.0; return interp([15, 20, 25, 30], [1.16, 1.08, 1.03, 1.0], n); }
+  function fcr(p){
+    var mpa = p.unit === 'mpa', b1 = mpa ? 21 : 210, b2 = mpa ? 35 : 350, a1 = mpa ? 7.0 : 70, a2 = mpa ? 8.3 : 85, c = mpa ? 5.0 : 50, d = mpa ? 3.5 : 35;
+    if (p.sd > 0 && p.n >= 15) {
+      var s = p.sd * kFactor(p.n);
+      var v = p.fc <= b2 ? Math.max(p.fc + 1.34 * s, p.fc + 2.33 * s - d) : Math.max(p.fc + 1.34 * s, 0.9 * p.fc + 2.33 * s);
+      return { fcr: v, how: '依標準差 s = ' + fmt(p.sd, mpa ? 2 : 1) + '（n = ' + p.n + '，放大係數 ' + fmt(kFactor(p.n), 3) + '）' };
+    }
+    var w = p.fc < b1 ? p.fc + a1 : p.fc <= b2 ? p.fc + a2 : 1.1 * p.fc + c;
+    return { fcr: w, how: p.sd > 0 ? '組數不足 15 組，改用無標準差資料的規定' : '無標準差資料' };
+  }
+  function compute(p){
+    if (!(p.fc > 0)) throw new Error('請輸入規定強度 f′c。');
+    if (!(p.sgc > 0 && p.sgca > 0 && p.sgfa > 0 && p.ruw > 0 && p.fm > 0)) throw new Error('請確認材料性質皆為正值。');
+    var warn = [];
+    var F = fcr(p), fcrM = p.unit === 'mpa' ? F.fcr : F.fcr * KMPA;
+    var ae = p.ae !== 'none', di = p.dmax, si = p.slump;
+    var W = (ae ? WATER_AE : WATER_NA)[si][di];
+    var air = ae ? AIR_AE[p.ae][di] : AIR_NA[di];
+    var ys = ae ? WC_AE.slice(0, 5) : WC_NA, xx = ae ? WC_F.slice(0, 5) : WC_F, top = xx[xx.length - 1];
+    if (fcrM > top) warn.push('f′cr = ' + fmt(fcrM, 1) + ' MPa 超出表 6.3.4(a) 範圍（上限 ' + top + ' MPa），水灰比取表列最小值，應以試拌確認。');
+    if (fcrM < 15) warn.push('f′cr 低於 15 MPa，水灰比取表列最大值。');
+    var wcS = interp(xx, ys, fcrM), wc = wcS, gov = '強度';
+    if (p.wcmax > 0 && p.wcmax < wcS) { wc = p.wcmax; gov = '耐久性'; }
+    var C = W / wc;
+    if (p.fm < 2.4 || p.fm > 3.0) warn.push('細度模數 ' + fmt(p.fm, 2) + ' 超出表 6.3.6 範圍（2.40～3.00），粗骨材體積取端點值。');
+    var bv = interp(CA_FM, CA[di], p.fm), CAd = bv * p.ruw;
+    var vW = W / 1000, vC = C / (p.sgc * 1000), vCA = CAd / (p.sgca * 1000), vAir = air / 100;
+    var vFA = 1 - vW - vC - vCA - vAir;
+    if (!(vFA > 0)) throw new Error('細骨材體積為負值，請檢查材料性質。');
+    var FAd = vFA * p.sgfa * 1000;
+    var CAw = CAd * (1 + p.mc / 100), FAw = FAd * (1 + p.mf / 100);
+    var CAssd = CAd * (1 + p.absc / 100), FAssd = FAd * (1 + p.absf / 100);
+    var Wb = W - CAd * (p.mc - p.absc) / 100 - FAd * (p.mf - p.absf) / 100;
+    return { fcr: F.fcr, fcrM: fcrM, how: F.how, W: W, air: air, wcS: wcS, wc: wc, gov: gov, C: C, bv: bv, CAd: CAd, FAd: FAd,
+             CAw: CAw, FAw: FAw, CAssd: CAssd, FAssd: FAssd, Wb: Wb, vW: vW, vC: vC, vCA: vCA, vFA: vFA, vAir: vAir,
+             unitW: W + C + CAd + FAd, warn: warn };
+  }
+  window.ConcreteMix = { compute: compute, fcr: fcr };
+
+  function read(){
+    var sd = parseFloat($('sd').value);
+    return { unit: $('unit').value, fc: num('fc'), sd: isFinite(sd) ? sd : 0, n: num('n') || 0, slump: +$('slump').value, dmax: +$('dmax').value,
+             ae: $('ae').value, wcmax: num('wcmax') || 0, sgc: num('sgc'), sgca: num('sgca'), ruw: num('ruw'), absc: num('absc') || 0, mc: num('mc') || 0,
+             sgfa: num('sgfa'), fm: num('fm'), absf: num('absf') || 0, mf: num('mf') || 0 };
+  }
+  $('unit').addEventListener('change', function(){
+    var fc = num('fc'), sd = parseFloat($('sd').value);
+    if (this.value === 'mpa' && fc > 100) { $('fc').value = fmt(fc * KMPA, 1); if (sd > 0) $('sd').value = fmt(sd * KMPA, 2); }
+    if (this.value === 'kgf' && fc < 100) { $('fc').value = fmt(fc / KMPA, 0); if (sd > 0) $('sd').value = fmt(sd / KMPA, 1); }
+  });
+  function chart(R){
+    var W = 640, x0 = 20, w = W - 40, y0 = 40, h = 46;
+    var parts = [['水', R.vW, '#3B9DD8'], ['水泥', R.vC, '#8C8576'], ['空氣', R.vAir, '#D9D2C3'], ['細骨材', R.vFA, '#C9A24A'], ['粗骨材', R.vCA, '#143257']];
+    var s = '<rect x="0" y="0" width="' + W + '" height="170" fill="#FDFCF8"/><text x="' + x0 + '" y="26" font-size="12.5" fill="#3A362E">每立方公尺混凝土的絕對體積組成</text>', x = x0;
+    parts.forEach(function(q, k){
+      var ww = q[1] * w;
+      s += '<rect x="' + x + '" y="' + y0 + '" width="' + ww + '" height="' + h + '" fill="' + q[2] + '"/>';
+      if (ww > 44) s += '<text x="' + (x + ww / 2) + '" y="' + (y0 + h / 2 + 5) + '" font-size="12" text-anchor="middle" fill="' + (k === 2 || k === 3 ? '#0A1A33' : '#FFFFFF') + '">' + fmt(q[1] * 100, 1) + '%</text>';
+      s += '<rect x="' + (x0 + k * 122) + '" y="' + (y0 + h + 26) + '" width="12" height="12" fill="' + q[2] + '"/><text x="' + (x0 + k * 122 + 18) + '" y="' + (y0 + h + 37) + '" font-size="12" fill="#3A362E">' + q[0] + ' ' + fmt(q[1], 3) + ' m³</text>';
+      x += ww;
+    });
+    return s;
+  }
+  function run(){
+    $('err').textContent = '';
+    var p = read(), R;
+    try { R = compute(p); } catch (e) { $('err').textContent = e.message; return; }
+    var U = p.unit === 'mpa' ? 'MPa' : 'kgf/cm²', d = p.unit === 'mpa' ? 1 : 0;
+    var L = [];
+    L.push('f′c = ' + fmt(p.fc, d) + ' ' + U + '，' + R.how + '，配比強度 f′cr = ' + fmt(R.fcr, d + (p.unit === 'mpa' ? 1 : 0)) + ' ' + U + '（' + fmt(R.fcrM, 1) + ' MPa）。');
+    L.push('水灰比 ' + fmt(R.wc, 3) + '（' + R.gov + '控制；強度查表 ' + fmt(R.wcS, 3) + '），空氣量 ' + fmt(R.air, 1) + '%。');
+    L.push('每 m³ 設計配比（骨材以絕乾重計）：水 ' + fmt(R.W, 0) + ' kg、水泥 ' + fmt(R.C, 0) + ' kg、粗骨材 ' + fmt(R.CAd, 0) + ' kg、細骨材 ' + fmt(R.FAd, 0) + ' kg。');
+    L.push('含水量修正後拌和重量：水 ' + fmt(R.Wb, 0) + ' kg、水泥 ' + fmt(R.C, 0) + ' kg、粗骨材（濕）' + fmt(R.CAw, 0) + ' kg、細骨材（濕）' + fmt(R.FAw, 0) + ' kg。');
+    L.push('以此為試拌起點，依實測坍度、空氣量與單位重調整後再做強度試驗。');
+    R.warn.forEach(function(w){ L.push('注意：' + w); });
+    $('req').textContent = L.join('\n');
+    $('big').innerHTML = '<div><b>' + fmt(R.fcr, p.unit === 'mpa' ? 1 : 0) + '</b><span>配比強度 f′cr (' + U + ')</span></div>' +
+      '<div><b>' + fmt(R.wc, 3) + '</b><span>水灰比 w/c</span></div>' +
+      '<div><b>' + fmt(R.C, 0) + '</b><span>水泥量 (kg/m³)</span></div>' +
+      '<div><b>' + fmt(R.unitW, 0) + '</b><span>單位重 (kg/m³，絕乾)</span></div>';
+    $('chart').innerHTML = chart(R);
+    var r = function(n, a, b, c, v){ return '<tr><td>' + n + '</td><td>' + a + '</td><td>' + b + '</td><td>' + c + '</td><td>' + v + '</td></tr>'; };
+    $('tbl').innerHTML = '<tr><th>材料</th><th>設計重 (kg)</th><th>SSD 重 (kg)</th><th>拌和重 (kg)</th><th>絕對體積 (m³)</th></tr>' +
+      r('水', fmt(R.W, 1), '–', fmt(R.Wb, 1), fmt(R.vW, 4)) +
+      r('水泥', fmt(R.C, 1), '–', fmt(R.C, 1), fmt(R.vC, 4)) +
+      r('粗骨材', fmt(R.CAd, 1), fmt(R.CAssd, 1), fmt(R.CAw, 1), fmt(R.vCA, 4)) +
+      r('細骨材', fmt(R.FAd, 1), fmt(R.FAssd, 1), fmt(R.FAw, 1), fmt(R.vFA, 4)) +
+      r('空氣', '–', '–', '–', fmt(R.vAir, 4)) +
+      r('合計', fmt(R.unitW, 1), '–', fmt(R.Wb + R.C + R.CAw + R.FAw, 1), fmt(R.vW + R.vC + R.vCA + R.vFA + R.vAir, 4));
+  }
+  $('run').addEventListener('click', run);
+  $('copy').addEventListener('click', copyReq);
+  run();
+})();
+</script>
+</body>
+</html>
