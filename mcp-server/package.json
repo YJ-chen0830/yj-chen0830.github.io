@@ -1,0 +1,21 @@
+{
+  "name": "juhong-calc-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "儒鴻工程計算 MCP 伺服器原型：讓 AI 呼叫 juhongstructural.com 的計算核心",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/parity.js && node test/client-smoke.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}
