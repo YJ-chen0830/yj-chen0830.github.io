@@ -195,8 +195,8 @@ main{grid-template-columns:clamp(318px,26vw,372px) minmax(0,1fr);min-height:0;pa
 footer{max-width:1180px;margin:0 auto;padding:8px clamp(14px,2.4vw,28px) 40px;font-size:12.5px;line-height:1.8;color:var(--mut)}
 @media(min-width:900px) and (min-height:440px) and (max-height:690px){:root{--site:40px}.site small{display:none}.site nav a{min-height:36px}}
 @media(max-width:560px){.site b{font-size:15px}.site small{letter-spacing:.1em}.site nav{gap:0 12px;font-size:13px}}
-/* 標題只在標點斷行 */
-.pn h2{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+/* 標題一句一塊，只在標點換行 */
+.pn h2 span{display:inline-block}
 /* 下拉選單不用系統外觀，Safari 才不會變成淺底白字 */
 .top select{-webkit-appearance:none;appearance:none;padding-inline-end:28px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 10px center;text-overflow:ellipsis}
 </style>
@@ -2259,7 +2259,7 @@ const fld = (id, n, v, u, x) => '<label class="fld"><span><b>' + n + '</b>' + (u
 /* 每一步回傳兩段：先做的事、補充。窄畫面時中間夾著圖 */
 const PANEL = {
   1() {
-    const d = P.dims, len = { box: 1, revet: 1, road: 1 }[P.type]; let s = '<h2>' + (P.type === 'box' ? '照圖面填 7 個數字，桿子就排好了' : '選類型、填段數，桿子就排好了') + '</h2>' + (P.sample ? '<p>現在放的是示範工程，數字是舉例。改成你的，圖會跟著變。</p>' : P.type === 'box' && JSON.stringify(P.dims) === JSON.stringify(DIM) ? '<p>尺寸先放預設值，請改成你圖面上的。</p>' : '');
+    const d = P.dims, len = { box: 1, revet: 1, road: 1 }[P.type]; let s = '<h2>' + (P.type === 'box' ? '<span>照圖面填 7 個數字，</span><span>桿子就排好了</span>' : '<span>選類型、填段數，</span><span>桿子就排好了</span>') + '</h2>' + (P.sample ? '<p>現在放的是示範工程，數字是舉例。改成你的，圖會跟著變。</p>' : P.type === 'box' && JSON.stringify(P.dims) === JSON.stringify(DIM) ? '<p>尺寸先放預設值，請改成你圖面上的。</p>' : '');
     s += '<div class="types" role="group" aria-label="工程類型">' + Object.entries(E.TPL).map(([k, t]) => '<button data-type="' + k + '" aria-pressed="' + (P.type === k) + '">' + t.n + '</button>').join('') + '</div>';
     s += '<div class="dim"><svg id="fig" viewBox="0 0 260 178" role="img" aria-label="斷面示意"></svg><div class="flds">';
     if (P.type === 'box') s += fld('d-W', '淨寬', d.W, 'm') + fld('d-H', '淨高', d.H, 'm') + fld('d-t', '版厚', d.t, 'm') + fld('d-tw', '牆厚', d.tw, 'm') + fld('d-n', '孔數', d.n, '') + fld('d-L', '總長', d.L, 'm') + fld('d-Ls', '每段長', d.Ls, 'm');
@@ -2274,7 +2274,7 @@ const PANEL = {
       '<details id="help"' + (U.help ? ' open' : '') + '><summary>拉不過去？怎麼設定誰先誰後？</summary><p class="mo">拉中間換時間，拉右邊改工期。加桿子：在任何一列的空白處長按。拉大項或分段，裡面的小桿子會等比例跟著變。</p><p>拉不過去，代表前面那道還沒做完，擋住的桿子會亮橘框。</p><p>點選一根，右邊會出現圓點。把圓點拉到另一根，就是「先做這根，再做那根」。不同段之間可以重疊，代表要多一組人，上面會寫同時最多幾組。</p><p>改了一段，會問要不要每段都這樣，按一下就全部套用。</p><div class="row"><button class="btn sm" data-reset="1">全部排回最早</button><button class="btn sm" data-out="five">複製作業表</button></div></details>'];
   },
   3() {
-    const A = C.A, on = P.boq.length; let s = '<h2>預算不用填，倒進來會自己找桿子</h2>';
+    const A = C.A, on = P.boq.length; let s = '<h2><span>預算不用填，</span><span>倒進來會自己找桿子</span></h2>';
     if (!on) return [s + '<p>PCCES 編碼的前 5 碼就是工序：03210 是鋼筋、03110 是模板、03310 是混凝土。所以每一筆錢都知道要去哪根桿子，再依圖面數量分給各段。</p><div class="drop" id="drop"><b>把 PCCES 的 XML 或 Excel 拖到這裡</b><small>只在這台裝置裡讀，不會上傳。</small><div class="row"><button class="btn go" data-pick="1">選檔案</button><button class="btn" data-sample="1">先用示範預算試</button></div><textarea id="paste" aria-label="貼上預算表" placeholder="或從 Excel 複製整張價目表，在這裡貼上。只貼大項名稱和金額兩欄也可以。"></textarea></div><input type="file" id="fboq" accept=".xml,.xls,.xlsx,.xlsm,.ods,.csv,.txt" hidden>', '<h3>手上還沒有預算？</h3><p>只填契約總價，也能先看 S 曲線。</p>' + fld('p-total', '契約總價', P.total || '', '元') + '<div class="nxt"><button class="btn" data-step="4">先跳過，看網圖</button></div>'];
     const got = A.items.filter(i => i.st === 'auto' || i.st === 'hand'), left = A.items.filter(i => i.st === 'none' && i.it.amt), sum = got.reduce((a, i) => a + i.it.amt, 0), dir = sum + A.none, secs = secsOf(), apart = secs.filter(v => v.rc.size > 1).length > 1;
     s += '<div class="sum"><div><small>讀到</small><b class="num">' + on + ' 項</b></div><div><small>合計</small><b class="num">' + wan(A.bac) + '</b></div><div class="' + (left.length ? 'bad' : '') + '"><small>直接工項對到</small><b class="num">' + pc(dir ? sum / dir * 100 : 100) + '</b></div></div>';
