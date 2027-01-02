@@ -158,7 +158,15 @@ function run(){
     fsp=Math.min(Es*0.003*(c-dp)/c,fy);
     a=b1*c;
     const Cs=Asp*(fsp-0.85*fc);
-    c=(As*fy-Cs-(type==='T'&&a>hf?0.85*fc*(be-bw)*hf:0))/(0.85*fc*bw*b1);
+    if(type==='T'){
+      // T型梁：先假設壓力塊在翼板內（寬度 be），若 a=β1c 超過 hf 才改用翼板＋腹板分段
+      const cFlange=(As*fy-Cs)/(0.85*fc*be*b1);
+      c=b1*cFlange>hf
+        ?(As*fy-Cs-0.85*fc*(be-bw)*hf)/(0.85*fc*bw*b1)
+        :cFlange;
+    } else {
+      c=(As*fy-Cs-0)/(0.85*fc*bw*b1);
+    }
     if(Math.abs(c-cOld)<0.001)break;
   }
   a=b1*c;
@@ -255,7 +263,9 @@ ${fc<=28?`  fc ≤ 28 MPa → β1 = 0.85`:fc>=55?`  fc ≥ 55 MPa → β1 = 0.65
     c  = ${c.toFixed(3)} mm
     a  = β1×c = ${b1.toFixed(4)}×${c.toFixed(3)} = ${a.toFixed(3)} mm${isTFlange?`
 
-  ※ T型斷面：a = ${a.toFixed(1)} mm > hf = ${hf} mm，壓力塊超出翼板，需分段計算`:''}
+  ※ T型斷面：a = ${a.toFixed(1)} mm > hf = ${hf} mm，壓力塊超出翼板，需分段計算`:type==='T'?`
+
+  ※ T型斷面：a = ${a.toFixed(1)} mm ≤ hf = ${hf} mm，壓力塊在翼板內，以寬度 be = ${be} mm 的矩形梁計算`:''}
 
 【四、壓力筋應力 f's（ACI 318-19 §22.2.1.2）】
   εs' = εcu×(c-d')/c = 0.003×(${c.toFixed(3)}-${dp})/${c.toFixed(3)}

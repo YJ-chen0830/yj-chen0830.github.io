@@ -7,7 +7,7 @@
 
 | id | 來源工具 | 狀態 |
 |---|---|---|
-| `rc-beam-flexure` | [RC 梁撓曲設計檢核](https://yj-chen0830.github.io/RC-Beam-Steel-Design/) | 只開放矩形梁（T 型梁有已知問題，見檔內 limitations） |
+| `rc-beam-flexure` | [RC 梁撓曲設計檢核](https://yj-chen0830.github.io/RC-Beam-Steel-Design/) | 開放；T 型梁依 RC-Beam-Steel-Design PR #1 的修正，該 PR 要先合併 |
 | `beam-shear-moment` | [梁剪力彎矩圖](https://yj-chen0830.github.io/beam-shear-and-moment-diagram/) | 開放 |
 | `load-combo` | [載重組合計算](https://yj-chen0830.github.io/load-combo/) | 開放 |
 

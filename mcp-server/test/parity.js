@@ -39,18 +39,20 @@ const rnd = (lo, hi, step) => lo + Math.round(Math.random() * (hi - lo) / step) 
 // ── 1. RC 梁撓曲 ──
 (function () {
   const { w, errors } = open('RC-Beam-Steel-Design.page.txt');
-  const cases = [{ bw: 300, h: 600, d: 540, dp: 60, fc: 28, fy: 420, nBar: 4, dBar: 25, nBarP: 0, dBarP: 25, Mu: 350 }];
+  const cases = [{ type: 'rect', bw: 300, h: 600, d: 540, dp: 60, fc: 28, fy: 420, nBar: 4, dBar: 25, nBarP: 0, dBarP: 25, Mu: 350 },
+    { type: 'T', bw: 300, h: 600, be: 900, hf: 120, d: 540, dp: 60, fc: 28, fy: 420, nBar: 4, dBar: 25, nBarP: 0, dBarP: 25, Mu: 350 }];
   for (let i = 0; i < 300; i++) {
     const h = rnd(350, 1200, 10), bw = rnd(200, 800, 10), d = h - rnd(40, 90, 5);
-    cases.push({ bw, h, d, dp: rnd(40, 90, 5), fc: [21, 24, 28, 35, 42, 49, 56, 70][i % 8], fy: [280, 420, 490][i % 3],
+    const T = i % 2 === 1;
+    cases.push({ type: T ? 'T' : 'rect', be: T ? bw + rnd(0, 1500, 50) : undefined, hf: T ? rnd(80, 200, 10) : undefined, bw, h, d, dp: rnd(40, 90, 5), fc: [21, 24, 28, 35, 42, 49, 56, 70][i % 8], fy: [280, 420, 490][i % 3],
       nBar: rnd(2, 12, 1), dBar: [16, 19, 22, 25, 29, 32, 36][i % 7], nBarP: i % 3 ? rnd(0, 6, 1) : 0, dBarP: [16, 19, 22, 25][i % 4], Mu: rnd(20, 2500, 5) });
   }
   cases.forEach((c, i) => {
-    w.document.getElementById('beamType').value = 'rect';
-    for (const k of Object.keys(c)) w.document.getElementById(k).value = String(c[k]);
+    w.document.getElementById('beamType').value = c.type;
+    for (const k of Object.keys(c)) if (k !== 'type' && c[k] !== undefined) w.document.getElementById(k).value = String(c[k]);
     w.run();
     const page = cells(w).map(r => r[1]);
-    const r = rc.run(Object.assign({ type: 'rect' }, c)).raw;
+    const r = rc.run(c).raw;
     const core = [r.As.toFixed(0), r.AsReq.toFixed(0), r.Asp.toFixed(0), (r.rho * 100).toFixed(3) + '%', r.b1.toFixed(3), r.c.toFixed(1), r.a.toFixed(1),
       r.fsp.toFixed(1), r.epsT.toFixed(4), r.phiZone + '，φ = ' + r.phi.toFixed(3), r.Mn.toFixed(1), r.phiMn.toFixed(1), String(c.Mu), r.ratio.toFixed(3)];
     core.forEach((v, k) => eq(page[k], v, 'rc case ' + i + ' row ' + k));
@@ -63,7 +65,7 @@ const rnd = (lo, hi, step) => lo + Math.round(Math.random() * (hi - lo) / step) 
     eq(proc.includes('= ' + r.Mn.toFixed(3) + ' kN·m'), true, 'rc case ' + i + ' proc Mn');
   });
   if (errors.length) { fail++; console.log('RC page errors', errors); }
-  console.log('rc-beam-flexure: ' + cases.length + ' 組');
+  console.log('rc-beam-flexure: ' + cases.length + ' 組（矩形與 T 型各半）');
 })();
 
 // ── 2. 梁剪力彎矩圖 ──

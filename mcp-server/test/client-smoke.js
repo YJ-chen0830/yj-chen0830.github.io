@@ -43,9 +43,10 @@ const rc = require('../../calc/rc-beam-flexure.js');
   assert.deepStrictEqual(combo.results[0].governing, ['U2']);
   console.log('PASS load-combo D=10, L=5 → U2 = 20');
 
-  const tBeam = await client.callTool({ name: 'run_calculation', arguments: { id: 'rc-beam-flexure', inputs: Object.assign({ type: 'T', be: 900, hf: 120 }, input) } });
-  assert.strictEqual(tBeam.isError, true);
-  console.log('PASS T 型梁被擋下：' + parse(tBeam).error);
+  const tBeam = parse(await client.callTool({ name: 'run_calculation', arguments: { id: 'rc-beam-flexure', inputs: Object.assign({ type: 'T', be: 900, hf: 120 }, input) } }));
+  const tMn = tBeam.results.find(r => r.key === 'Mn').value;
+  assert.ok(Math.abs(tMn - 429.45) < 0.01); // 獨立手算：a = 38.5 mm 在翼板內，Mn = As·fy·(d − a/2)
+  console.log('PASS T 型梁 Mn = ' + tMn.toFixed(1) + ' kN·m（與手算 429.4 一致）');
 
   const bad = await client.callTool({ name: 'run_calculation', arguments: { id: 'load-combo', inputs: { D: 'abc' } } });
   assert.strictEqual(bad.isError, true);

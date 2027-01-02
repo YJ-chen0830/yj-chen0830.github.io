@@ -44,7 +44,14 @@
       fsp = Math.min(Es * 0.003 * (c - dp) / c, fy);
       a = b1 * c;
       var Cs0 = Asp * (fsp - 0.85 * fc);
-      c = (As * fy - Cs0 - (type === 'T' && a > hf ? 0.85 * fc * (be - bw) * hf : 0)) / (0.85 * fc * bw * b1);
+      if (type === 'T') {
+        var cFlange = (As * fy - Cs0) / (0.85 * fc * be * b1);
+        c = b1 * cFlange > hf
+          ? (As * fy - Cs0 - 0.85 * fc * (be - bw) * hf) / (0.85 * fc * bw * b1)
+          : cFlange;
+      } else {
+        c = (As * fy - Cs0 - 0) / (0.85 * fc * bw * b1);
+      }
       if (Math.abs(c - cOld) < 0.001) break;
     }
     a = b1 * c;
@@ -94,9 +101,11 @@
     basis: ['ACI 318-19 §22.2（Whitney 應力塊、β1）', 'ACI 318-19 §21.2.2（應變分區與 φ）', 'ACI 318-19 §9.6.1（最小鋼筋量）'],
     units: 'SI：mm、MPa、kN·m',
     inputs: [
-      { name: 'type', label: '斷面型式', type: 'string', enum: ['rect'], default: 'rect', note: "目前只開放 rect（矩形）。T 型梁見 limitations。" },
+      { name: 'type', label: '斷面型式', type: 'string', enum: ['rect', 'T'], default: 'rect', note: 'rect＝矩形；T＝T 型梁（需 be、hf）' },
       { name: 'bw', label: '腹板寬 bw', unit: 'mm', type: 'number', default: 300 },
       { name: 'h', label: '梁總深 h', unit: 'mm', type: 'number', default: 600 },
+      { name: 'be', label: '翼板有效寬 be（T 型梁）', unit: 'mm', type: 'number', default: 900 },
+      { name: 'hf', label: '翼板厚度 hf（T 型梁）', unit: 'mm', type: 'number', default: 120 },
       { name: 'd', label: '有效深度 d', unit: 'mm', type: 'number', default: 540 },
       { name: 'dp', label: "壓力筋深度 d'", unit: 'mm', type: 'number', default: 60 },
       { name: 'fc', label: "混凝土強度 f'c", unit: 'MPa', type: 'number', default: 28 },
@@ -108,7 +117,8 @@
       { name: 'Mu', label: '需求彎矩 Mu', unit: 'kN·m', type: 'number', default: 350 }
     ],
     limitations: [
-      'T 型梁暫不開放：工具頁在壓力塊落在翼板內（a ≤ hf）時，迭代用腹板寬求中性軸、彎矩卻用翼板寬算，結果會偏高，待修正網頁後再開放。',
+      'T 型梁算法依 RC-Beam-Steel-Design PR #1 修正後的網頁（壓力塊在翼板內時用 be 求中性軸）；該 PR 合併前，線上網頁的 T 型梁結果會與此不同。',
+      'T 型梁的 AsMin、AsMax 仍用 bw 計算，未依翼板受拉等情況調整。',
       '最大鋼筋量用 0.75ρb（舊版 ACI 的過筋限制）；ACI 318-19 §9.3.3.1 對非預力梁要求 εt ≥ 0.004，請一併看 εt。',
       '「As 需求估算」是用目前的 a 與 φ 反推的近似值，不是精確設計解。',
       '只算撓曲，不含剪力、扭力、撓度、裂縫與耐震韌性配筋。Es 固定 200,000 MPa，εcu = 0.003。'
@@ -116,8 +126,7 @@
     parse: function (input) {
       input = input || {};
       var type = input.type === undefined ? 'rect' : String(input.type);
-      if (type === 'T') throw new Error('T 型梁暫不開放：工具頁的 T 型梁算法有已知問題（壓力塊在翼板內時 Mn 偏高），修正前不提供。');
-      if (type !== 'rect') throw new Error("type 只接受 'rect'");
+      if (type !== 'rect' && type !== 'T') throw new Error("type 只接受 'rect' 或 'T'");
       var p = {
         type: type,
         bw: num(input, 'bw', { positive: true }),
@@ -132,6 +141,12 @@
         dBarP: num(input, 'dBarP', { nonNegative: true, default: 25 }),
         Mu: num(input, 'Mu', { positive: true })
       };
+      if (type === 'T') {
+        p.be = num(input, 'be', { positive: true });
+        p.hf = num(input, 'hf', { positive: true });
+        if (p.be < p.bw) throw new Error('翼板寬 be 不可小於腹板寬 bw');
+        if (p.hf >= p.h) throw new Error('翼板厚 hf 必須小於梁總深 h');
+      }
       if (p.d >= p.h) throw new Error('有效深度 d 必須小於梁總深 h');
       if (p.nBarP > 0 && p.dp >= p.d) throw new Error("壓力筋深度 d' 必須小於 d");
       return p;
